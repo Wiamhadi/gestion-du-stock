@@ -1,0 +1,238 @@
+/* ===== AUTH SHARED STYLES ===== */
+
+.auth-bg {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d2b5e 0%, #1a4a8a 60%, #1e5ba8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    padding: 20px;
+  }
+  
+  .auth-card {
+    background: white;
+    border-radius: 16px;
+    padding: 40px 36px 32px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Logo */
+  .auth-logo {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  
+  .logo-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #0d2b5e, #1e5ba8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 26px;
+  }
+  
+  .auth-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0d2b5e;
+    letter-spacing: 0.5px;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+  }
+  
+  .auth-subtitle {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+  }
+  
+  /* Formulaire */
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  
+  .input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .input-icon {
+    position: absolute;
+    left: 12px;
+    font-size: 15px;
+    color: #9ca3af;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .auth-input {
+    width: 100%;
+    padding: 11px 12px 11px 38px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #111827;
+    background: #f9fafb;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    box-sizing: border-box;
+  }
+  
+  .auth-input::placeholder {
+    color: #9ca3af;
+  }
+  
+  .auth-input:focus {
+    border-color: #1a4a8a;
+    background: white;
+  }
+  
+  /* Options (remember me + forgot) */
+  .auth-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  
+  .remember-me {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #6b7280;
+    cursor: pointer;
+  }
+  
+  .remember-me input[type="checkbox"] {
+    accent-color: #1a4a8a;
+    width: 14px;
+    height: 14px;
+  }
+  
+  .forgot-link {
+    color: #1a4a8a;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .forgot-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* Bouton principal */
+  .auth-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #0d2b5e, #1e5ba8);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  
+  .auth-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+  
+  .auth-btn:active {
+    transform: translateY(0);
+  }
+  
+  /* Lien de redirection */
+  .auth-redirect {
+    text-align: center;
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+  }
+  
+  .auth-link {
+    color: #1a4a8a;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  
+  .auth-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* ===== ROLE SELECT ===== */
+  .auth-select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 32px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  
+  .placeholder-select {
+    color: #9ca3af;
+  }
+  
+  /* ===== PASSWORD TOGGLE ===== */
+  .toggle-pw {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    line-height: 1;
+    color: #9ca3af;
+  }
+  
+  /* ===== PASSWORD CRITERIA ===== */
+  .pw-checks {
+    list-style: none;
+    padding: 8px 10px;
+    margin: -6px 0 0;
+    background: #f0f4ff;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .pw-checks li {
+    font-size: 12px;
+    font-weight: 500;
+  }
+  
+  .check-ok {
+    color: #16a34a;
+  }
+  
+  .check-fail {
+    color: #dc2626;
+  }
+  
+  /* ===== FIELD ERROR ===== */
+  .field-error {
+    font-size: 12px;
+    color: #dc2626;
+    margin: -8px 0 0;
+    padding-left: 4px;
+  }
+  
+  /* ===== INPUT ERROR BORDER ===== */
+  .input-error {
+    border-color: #dc2626 !important;
+    background: #fff5f5 !important;
+  }

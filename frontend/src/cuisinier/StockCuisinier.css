@@ -1,0 +1,194 @@
+
+/* =========================
+   LAYOUT GLOBAL
+========================= */
+.stock-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fb;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================
+   CONTENT AREA
+========================= */
+.stock-container {
+  margin-left: 240px;
+  padding: 35px;
+  width: 100%;
+}
+
+/* TITLE */
+.stock-container h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0d2b5e;
+  margin-bottom: 25px;
+}
+
+/* =========================
+   FILTER BAR
+========================= */
+.stock-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: white;
+  padding: 15px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  margin-bottom: 25px;
+  align-items: center;
+}
+
+.stock-filters input,
+.stock-filters select {
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.stock-filters input:focus,
+.stock-filters select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+/* checkbox label */
+.stock-filters label {
+  font-size: 14px;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* =========================
+   GRID
+========================= */
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+/* =========================
+   CARD
+========================= */
+.stock-card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  transition: 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.stock-card:hover {
+  transform: translateY(-5px);
+  border-color: #e5e7eb;
+}
+
+/* TITLE */
+.stock-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+/* TEXT */
+.stock-card p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* =========================
+   STATUS BADGES
+========================= */
+.ok {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.bad {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* =========================
+   SIDEBAR (clean + modern)
+========================= */
+.dc-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 230px;
+  height: 100vh;
+  background: linear-gradient(180deg, #0d2b5e, #1a4a8a);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  box-shadow: 5px 0 20px rgba(0,0,0,0.1);
+}
+
+/* LOGO */
+.dc-logo {
+  font-size: 20px;
+  font-weight: 900;
+  padding: 12px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+/* MENU */
+.dc-menu p {
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  transition: 0.2s;
+}
+
+.dc-menu p:hover {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  transform: translateX(4px);
+}
+
+/* LOGOUT */
+.dc-logout {
+  margin-top: auto;
+  background: #ef4444;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dc-logout:hover {
+  background: #dc2626;
+}
+

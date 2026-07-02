@@ -1,0 +1,176 @@
+/* ============================================
+   ADMIN STOCK - PRO UI (UBER STYLE)
+   ============================================ */
+
+   * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+  
+  /* ===== PAGE WRAPPER ===== */
+  .stock-page {
+    padding: 28px;
+    background: #f1f5f9;
+    min-height: 100vh;
+  }
+  
+  /* ===== TITLE ===== */
+  .stock-page h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0d2b5e;
+    margin-bottom: 18px;
+  }
+  
+  /* ===== SEARCH ===== */
+  .stock-search {
+    margin-bottom: 18px;
+  }
+  
+  .stock-search input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+    background: white;
+  }
+  
+  .stock-search input:focus {
+    border-color: #1a4a8a;
+    box-shadow: 0 0 0 3px rgba(26, 74, 138, 0.1);
+  }
+  
+  /* ===== FORM ADD ===== */
+  .stock-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: white;
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  
+  .stock-form input {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    outline: none;
+    font-size: 14px;
+  }
+  
+  .stock-form input:focus {
+    border-color: #1a4a8a;
+  }
+  
+  /* BUTTON ADD */
+  .stock-form button {
+    grid-column: span 3;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #1a4a8a, #2563eb);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .stock-form button:hover {
+    transform: translateY(-2px);
+  }
+  
+  /* ===== LIST GRID ===== */
+  .stock-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  
+  /* ===== CARD ===== */
+  .stock-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: 0.2s;
+    border-left: 4px solid #1a4a8a;
+  }
+  
+  .stock-card:hover {
+    transform: translateY(-3px);
+  }
+  
+  /* TITLE */
+  .stock-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0d2b5e;
+    margin-bottom: 6px;
+  }
+  
+  /* CATEGORY */
+  .stock-card p {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 10px;
+  }
+  
+  /* INPUT QTY */
+  .stock-card input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  
+  /* STATUS */
+  .ok {
+    color: #16a34a;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  
+  .bad {
+    color: #dc2626;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  
+  /* DELETE BUTTON */
+  .stock-card button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #ef4444;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .stock-card button:hover {
+    background: #dc2626;
+  }
+  
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .stock-form {
+      grid-template-columns: 1fr;
+    }
+  
+    .stock-form button {
+      grid-column: span 1;
+    }
+  }
+  

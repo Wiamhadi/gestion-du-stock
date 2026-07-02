@@ -1,0 +1,148 @@
+.perso-page {
+    padding: 30px;
+    background: #f4f6fb;
+    min-height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+  }
+  
+  /* TITLE */
+  .perso-page h2 {
+    color: #0d2b5e;
+    margin-bottom: 20px;
+  }
+  
+  /* FORM */
+  .perso-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  
+  .perso-form input,
+  .perso-form select {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    outline: none;
+  }
+  
+  .perso-form button {
+    background: #1a4a8a;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  
+  .perso-form button:hover {
+    background: #2563eb;
+  }
+  
+  /* LIST */
+  .perso-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  /* CARD */
+  .perso-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #1a4a8a;
+  }
+  
+  .perso-card h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #111827;
+  }
+  
+  .perso-card p {
+    font-size: 13px;
+    color: #6b7280;
+  }
+  
+  /* DELETE BUTTON */
+  .perso-card button {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .perso-card button:hover {
+    background: #dc2626;
+  }
+  /* layout global */
+.da-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f1f5f9;
+  }
+  
+  /* SIDEBAR (identique dashboard) */
+  .da-sidebar {
+    width: 220px;
+    background: #0d2b5e;
+    color: white;
+    position: fixed;
+    height: 100vh;
+  }
+  
+  /* MAIN */
+  .da-main {
+    margin-left: 220px;
+    flex: 1;
+  }
+  
+  .da-content {
+    padding: 30px;
+  }
+  
+  /* FORM PERSONNEL */
+  .perso-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .perso-form input,
+  .perso-form select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+  }
+  
+  .perso-form button {
+    background: #1a4a8a;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  /* CARD */
+  .perso-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .perso-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+  }

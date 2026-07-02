@@ -1,0 +1,61 @@
+.hist-page {
+    padding: 30px;
+    background: #f1f5f9;
+    min-height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+  }
+  
+  /* HEADER */
+  .hist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .hist-header h2 {
+    color: #0d2b5e;
+  }
+  
+  .hist-header input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+  }
+  
+  /* TABS */
+  .hist-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .hist-tabs button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #e5e7eb;
+    font-weight: 600;
+  }
+  
+  .hist-tabs button.active {
+    background: #1a4a8a;
+    color: white;
+  }
+  
+  /* LIST */
+  .hist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  /* CARD */
+  .hist-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  

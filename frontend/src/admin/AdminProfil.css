@@ -1,0 +1,81 @@
+.da-layout{
+    display:flex;
+    min-height:100vh;
+    background:#f4f7fb;
+    font-family:"Segoe UI",sans-serif;
+  }
+  
+  .da-main{
+    flex:1;
+    padding:30px;
+  }
+  
+  .da-content{
+    width:100%;
+  }
+  
+  .da-page-title{
+    font-size:28px;
+    font-weight:700;
+    color:#0f172a;
+    margin-bottom:25px;
+  }
+  
+  .profil-card{
+    background:#fff;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    max-width:800px;
+  }
+  
+  .profil-avatar{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#1e40af;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:50px;
+    margin:0 auto 30px;
+  }
+  
+  .profil-form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+  }
+  
+  .profil-form input{
+    padding:14px;
+    border:1px solid #dbe3ef;
+    border-radius:12px;
+    font-size:15px;
+    outline:none;
+    transition:.3s;
+  }
+  
+  .profil-form input:focus{
+    border-color:#1e40af;
+    box-shadow:0 0 0 3px rgba(30,64,175,.15);
+  }
+  
+  .profil-form button{
+    margin-top:10px;
+    background:#1e40af;
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:14px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+  }
+  
+  .profil-form button:hover{
+    background:#16358d;
+  }
+  

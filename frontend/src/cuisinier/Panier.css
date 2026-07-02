@@ -1,0 +1,225 @@
+
+/* =========================
+   GLOBAL LAYOUT
+========================= */
+.panier-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fb;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* =========================
+   SIDEBAR (UBER BLUE)
+========================= */
+.dc-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: linear-gradient(180deg, #0d2b5e, #1a4a8a);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  box-shadow: 6px 0 20px rgba(0,0,0,0.12);
+}
+
+/* LOGO */
+.dc-logo {
+  font-size: 18px;
+  font-weight: 800;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  margin-bottom: 25px;
+}
+
+/* MENU */
+.dc-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dc-menu p {
+  padding: 11px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  transition: 0.2s;
+}
+
+.dc-menu p:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateX(4px);
+}
+
+/* LOGOUT */
+.dc-logout {
+  margin-top: auto;
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.dc-logout:hover {
+  background: #dc2626;
+}
+
+/* =========================
+   CONTENT AREA
+========================= */
+.panier-content {
+  margin-left: 240px;
+  padding: 35px;
+  width: 100%;
+}
+
+/* TITLE */
+.panier-content h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0d2b5e;
+  margin-bottom: 20px;
+}
+
+/* RESTAURANT INFO */
+.restaurant {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.restaurant b {
+  color: #111827;
+}
+
+/* =========================
+   CART CARD (UBER STYLE)
+========================= */
+.panier-card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+  border: 1px solid #eef2f7;
+  transition: 0.2s;
+}
+
+.panier-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.10);
+}
+
+/* PRODUCT INFO */
+.panier-info h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.panier-info p {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* =========================
+   QTY CONTROL
+========================= */
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f3f6ff;
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+
+.qty button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.qty button:hover {
+  background: #1d4ed8;
+}
+
+.qty span {
+  font-weight: 700;
+  color: #111827;
+}
+
+/* =========================
+   DELETE BUTTON
+========================= */
+.delete-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+}
+
+/* =========================
+   TOTAL BOX
+========================= */
+.panier-total {
+  margin-top: 25px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+  padding: 15px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  border: 1px solid #eef2f7;
+}
+
+/* =========================
+   VALIDATE BUTTON (UBER BLUE CTA)
+========================= */
+.valider-btn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #2563eb;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(37,99,235,0.25);
+  transition: 0.2s;
+}
+
+.valider-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+

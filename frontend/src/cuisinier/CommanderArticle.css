@@ -1,0 +1,237 @@
+
+/* =========================
+   GLOBAL
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.cmd-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+/* =========================
+   SIDEBAR BLEU PRO
+========================= */
+.dc-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: linear-gradient(180deg, #0d2b5e, #1a4a8a);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  box-shadow: 6px 0 20px rgba(0,0,0,0.12);
+}
+
+/* LOGO */
+.dc-logo {
+  font-size: 18px;
+  font-weight: 800;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  margin-bottom: 25px;
+}
+
+/* MENU */
+.dc-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dc-menu p {
+  padding: 11px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  transition: 0.2s;
+}
+
+.dc-menu p:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateX(4px);
+  color: #fff;
+}
+
+/* LOGOUT */
+.dc-logout {
+  margin-top: auto;
+  background: #ef4444;
+  border: none;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dc-logout:hover {
+  background: #dc2626;
+}
+
+/* =========================
+   CONTENT
+========================= */
+.cmd-container {
+  margin-left: 240px;
+  flex: 1;
+  padding: 35px;
+}
+
+/* =========================
+   HEADER
+========================= */
+.cmd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.cmd-header h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0d2b5e;
+}
+
+/* BUTTON PANIER BLEU */
+.panier-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(37,99,235,0.25);
+  transition: 0.2s;
+}
+
+.panier-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   FILTRES
+========================= */
+.cmd-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.cmd-filters input,
+.cmd-filters select {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  background: white;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.cmd-filters input:focus,
+.cmd-filters select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+/* =========================
+   GRID PRODUITS
+========================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* =========================
+   CARD PRODUIT
+========================= */
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid #eef2f7;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.10);
+}
+
+/* TITLE */
+.card h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+/* STATUS OK / BAD */
+.ok {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #e0ecff;
+  color: #2563eb;
+}
+
+.bad {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* =========================
+   BUTTON ADD
+========================= */
+.card button {
+  margin-top: 12px;
+  width: 100%;
+  padding: 11px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.card button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.card button:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}

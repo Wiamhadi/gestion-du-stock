@@ -1,0 +1,255 @@
+/* ============================================
+   DASHBOARD CUISINIER 
+   ============================================ */
+
+   * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+  }
+  
+  /* ================= LAYOUT ================= */
+  .dc-layout {
+    display: flex;
+    background: #f5f7fb;
+    min-height: 100vh;
+  }
+  
+  /* ================= SIDEBAR ================= */
+  .dc-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 230px;
+    height: 100vh;
+    background: linear-gradient(180deg, #0b2a5b, #143d7a);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+  }
+  
+  .dc-logo {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 35px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    text-align: center;
+  }
+  
+  .dc-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .dc-menu p {
+    padding: 11px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.8);
+    transition: 0.25s ease;
+    font-size: 14px;
+  }
+  
+  .dc-menu p:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    transform: translateX(4px);
+  }
+  
+  .dc-menu .active {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-weight: 600;
+  }
+  
+  .dc-logout {
+    margin-top: auto;
+    background: #ef4444;
+    border: none;
+    padding: 12px;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  
+  .dc-logout:hover {
+    background: #dc2626;
+  }
+  
+  /* ================= CONTENT ================= */
+  .dc-container {
+    margin-left: 230px;
+    padding: 28px;
+    width: 100%;
+  }
+  
+  /* ================= HEADER ================= */
+  .dc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+  }
+  
+  .dc-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0b2a5b;
+  }
+  
+  .dc-header > div {
+    font-size: 14px;
+    color: #555;
+    font-weight: 600;
+  }
+  
+  /* ================= STATS ================= */
+  .dc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+  }
+  
+  .dc-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    transition: 0.2s;
+  }
+  
+  .dc-card:hover {
+    transform: translateY(-3px);
+  }
+  
+  .dc-card h3 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #111827;
+  }
+  
+  .dc-card p {
+    font-size: 13px;
+    color: #6b7280;
+  }
+  
+  .dc-card.alert h3 {
+    color: #dc2626;
+  }
+  
+  /* ICON STYLE */
+  .dc-card::before {
+    content: "📦";
+    font-size: 22px;
+    background: #e0ecff;
+    padding: 10px;
+    border-radius: 12px;
+  }
+  
+  .dc-card.alert::before {
+    content: "⚠️";
+    background: #ffe4e4;
+  }
+  
+  /* ================= SECTIONS ================= */
+  .dc-section {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  }
+  
+  .dc-section h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #0b2a5b;
+  }
+  
+  /* ================= ALERTS ================= */
+  .dc-alert {
+    background: #ffe5e5;
+    color: #b91c1c;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  
+  /* ================= TABLE ================= */
+  .dc-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .dc-table th {
+    text-align: left;
+    padding: 12px;
+    font-size: 12px;
+    color: #6b7280;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .dc-table td {
+    padding: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+  }
+  
+  .dc-table tbody tr:hover {
+    background: #f8fafc;
+  }
+  
+  /* ================= BUTTONS ================= */
+  .dc-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .dc-actions button,
+  .dc-header button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  
+  .dc-actions button:hover,
+  .dc-header button:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+  }
+  
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 900px) {
+    .dc-stats {
+      grid-template-columns: 1fr;
+    }
+  
+    .dc-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
