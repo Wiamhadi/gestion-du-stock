@@ -1,194 +1,1180 @@
+/* ============================================================
+   Fichier : StockCuisinier.css
+   Rôle : stock extérieur et commandes inter-restaurants
+   ============================================================ */
 
-/* =========================
-   LAYOUT GLOBAL
-========================= */
-.stock-layout {
-  display: flex;
-  min-height: 100vh;
-  background: #f5f7fb;
-  font-family: "Segoe UI", Arial, sans-serif;
-}
-
-/* =========================
-   CONTENT AREA
-========================= */
-.stock-container {
-  margin-left: 240px;
-  padding: 35px;
-  width: 100%;
-}
-
-/* TITLE */
-.stock-container h2 {
-  font-size: 22px;
-  font-weight: 800;
-  color: #0d2b5e;
-  margin-bottom: 25px;
-}
-
-/* =========================
-   FILTER BAR
-========================= */
-.stock-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  background: white;
-  padding: 15px;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-  margin-bottom: 25px;
-  align-items: center;
-}
-
-.stock-filters input,
-.stock-filters select {
-  padding: 10px 12px;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  outline: none;
-  font-size: 14px;
-  transition: 0.2s;
-}
-
-.stock-filters input:focus,
-.stock-filters select:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
-}
-
-/* checkbox label */
-.stock-filters label {
-  font-size: 14px;
-  color: #374151;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* =========================
-   GRID
-========================= */
-.stock-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
-}
-
-/* =========================
-   CARD
-========================= */
-.stock-card {
-  background: white;
-  border-radius: 16px;
-  padding: 18px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-  transition: 0.25s ease;
-  border: 1px solid transparent;
-}
-
-.stock-card:hover {
-  transform: translateY(-5px);
-  border-color: #e5e7eb;
-}
-
-/* TITLE */
-.stock-card h3 {
-  font-size: 17px;
-  font-weight: 700;
-  color: #111827;
-  margin-bottom: 8px;
-}
-
-/* TEXT */
-.stock-card p {
-  margin: 6px 0;
-  font-size: 14px;
-  color: #6b7280;
-}
-
-/* =========================
-   STATUS BADGES
-========================= */
-.ok {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  background: #dcfce7;
-  color: #16a34a;
-}
-
-.bad {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  background: #fee2e2;
-  color: #dc2626;
-}
-
-/* =========================
-   SIDEBAR (clean + modern)
-========================= */
-.dc-sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 230px;
-  height: 100vh;
-  background: linear-gradient(180deg, #0d2b5e, #1a4a8a);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  color: white;
-  box-shadow: 5px 0 20px rgba(0,0,0,0.1);
-}
-
-/* LOGO */
-.dc-logo {
-  font-size: 20px;
-  font-weight: 900;
-  padding: 12px;
-  background: rgba(255,255,255,0.08);
-  border-radius: 12px;
-  margin-bottom: 25px;
-}
-
-/* MENU */
-.dc-menu p {
-  padding: 10px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  color: rgba(255,255,255,0.85);
-  transition: 0.2s;
-}
-
-.dc-menu p:hover {
-  background: rgba(255,255,255,0.15);
-  color: white;
-  transform: translateX(4px);
-}
-
-/* LOGOUT */
-.dc-logout {
-  margin-top: auto;
-  background: #ef4444;
-  border: none;
-  padding: 10px;
-  border-radius: 10px;
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.dc-logout:hover {
-  background: #dc2626;
-}
-
+   :root {
+    --ext-primary: #292197;
+    --ext-primary-dark: #211a7d;
+    --ext-primary-light: #efeffb;
+  
+    --ext-background: #f5f6fa;
+    --ext-white: #ffffff;
+  
+    --ext-text: #171821;
+    --ext-text-light: #6d707c;
+  
+    --ext-border: #e1e3ea;
+  
+    --ext-success: #168447;
+    --ext-success-light: #edf9f2;
+  
+    --ext-warning: #d7810d;
+    --ext-warning-light: #fff6e7;
+  
+    --ext-danger: #cf3030;
+    --ext-danger-light: #fff0f0;
+  
+    --ext-shadow:
+      0 8px 25px rgba(27, 29, 57, 0.07);
+  }
+  
+  /* ============================================================
+     CHARGEMENT
+     ============================================================ */
+  
+  .ext-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    width: 100%;
+    min-height: 100vh;
+  
+    background: var(--ext-background);
+    color: var(--ext-text-light);
+  
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  .ext-loader {
+    width: 43px;
+    height: 43px;
+  
+    margin-bottom: 17px;
+  
+    border: 4px solid #dddded;
+    border-top-color: var(--ext-primary);
+    border-radius: 50%;
+  
+    animation: ext-spin 0.8s linear infinite;
+  }
+  
+  @keyframes ext-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* ============================================================
+     STRUCTURE
+     ============================================================ */
+  
+  .ext-layout {
+    width: 100%;
+    min-height: 100vh;
+  
+    margin: 0;
+    padding: 0;
+  
+    background: var(--ext-background);
+    color: var(--ext-text);
+  
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  /* ============================================================
+     SIDEBAR
+     ============================================================ */
+  
+  .ext-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+  
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  
+    width: 250px;
+    height: 100vh;
+  
+    padding: 28px 18px 24px;
+  
+    overflow-y: auto;
+  
+    background: linear-gradient(
+      180deg,
+      #241c91 0%,
+      #1d176f 100%
+    );
+  
+    color: #ffffff;
+  }
+  
+  .ext-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  
+    padding: 0 8px 28px;
+  
+    border-bottom:
+      1px solid rgba(255, 255, 255, 0.14);
+  }
+  
+  .ext-sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+  
+    border-radius: 13px;
+  
+    background: #ffffff;
+    color: var(--ext-primary);
+  
+    font-size: 23px;
+    font-weight: 900;
+  
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.16);
+  }
+  
+  .ext-sidebar-brand div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .ext-sidebar-brand strong {
+    color: #ffffff;
+  
+    font-size: 19px;
+    font-weight: 800;
+  }
+  
+  .ext-sidebar-brand span {
+    color: rgba(255, 255, 255, 0.68);
+  
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  
+  /* ============================================================
+     MENU
+     ============================================================ */
+  
+  .ext-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  
+    margin-top: 28px;
+  }
+  
+  .ext-menu button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  
+    width: 100%;
+    min-height: 47px;
+  
+    padding: 11px 14px;
+  
+    border: 0;
+    border-radius: 10px;
+  
+    background: transparent;
+    color: rgba(255, 255, 255, 0.77);
+  
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+  
+  .ext-menu button span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 23px;
+  
+    font-size: 20px;
+  }
+  
+  .ext-menu button:hover {
+    transform: translateX(3px);
+  
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+  
+  .ext-menu .ext-menu-active {
+    background: #ffffff;
+    color: var(--ext-primary);
+  
+    box-shadow:
+      0 8px 20px rgba(9, 7, 52, 0.2);
+  }
+  
+  .ext-menu .ext-menu-active:hover {
+    background: #ffffff;
+    color: var(--ext-primary);
+  }
+  
+  /* ============================================================
+     DÉCONNEXION
+     ============================================================ */
+  
+  .ext-logout {
+    width: 100%;
+    min-height: 44px;
+  
+    margin-top: 30px;
+    padding: 11px 15px;
+  
+    border:
+      1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+  
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+  
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  }
+  
+  .ext-logout:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  
+  /* ============================================================
+     CONTENU
+     ============================================================ */
+  
+  .ext-main {
+    width: calc(100% - 250px);
+    min-height: 100vh;
+  
+    margin-left: 250px;
+    padding: 32px 38px 55px;
+  
+    overflow-x: hidden;
+  }
+  
+  /* ============================================================
+     EN-TÊTE
+     ============================================================ */
+  
+  .ext-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  
+    margin-bottom: 25px;
+  }
+  
+  .ext-header-label {
+    margin: 0 0 7px;
+  
+    color: var(--ext-primary);
+  
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+  }
+  
+  .ext-header h1 {
+    margin: 0;
+  
+    color: var(--ext-text);
+  
+    font-size: clamp(27px, 3vw, 37px);
+    font-weight: 850;
+  }
+  
+  .ext-header > div > p:last-child {
+    max-width: 650px;
+  
+    margin: 10px 0 0;
+  
+    color: var(--ext-text-light);
+  
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .ext-cart-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  
+    min-height: 46px;
+  
+    padding: 10px 17px;
+  
+    border: 0;
+    border-radius: 10px;
+  
+    background: var(--ext-primary);
+    color: #ffffff;
+  
+    font-size: 13px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 8px 20px rgba(41, 33, 151, 0.2);
+  }
+  
+  .ext-cart-button:hover {
+    background: var(--ext-primary-dark);
+  }
+  
+  .ext-cart-button span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-width: 24px;
+    height: 24px;
+  
+    padding: 0 7px;
+  
+    border-radius: 20px;
+  
+    background: #ffffff;
+    color: var(--ext-primary);
+  
+    font-size: 11px;
+    font-weight: 900;
+  }
+  
+  /* ============================================================
+     MESSAGES
+     ============================================================ */
+  
+  .ext-message {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  
+    margin-bottom: 20px;
+    padding: 13px 16px;
+  
+    border-radius: 10px;
+  
+    font-size: 13px;
+  }
+  
+  .ext-message-error {
+    border: 1px solid #edb7b7;
+  
+    background: var(--ext-danger-light);
+    color: #9d2424;
+  }
+  
+  .ext-message-success {
+    border: 1px solid #b4dfc5;
+  
+    background: var(--ext-success-light);
+    color: #176f3b;
+  }
+  
+  .ext-message button {
+    border: 0;
+  
+    background: transparent;
+    color: inherit;
+  
+    font-size: 21px;
+  
+    cursor: pointer;
+  }
+  
+  /* ============================================================
+     INFORMATION
+     ============================================================ */
+  
+  .ext-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+  
+    margin-bottom: 21px;
+    padding: 17px 19px;
+  
+    border: 1px solid #d9d7f0;
+    border-radius: 12px;
+  
+    background: #f8f7ff;
+  }
+  
+  .ext-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  
+    border-radius: 50%;
+  
+    background: var(--ext-primary);
+    color: #ffffff;
+  
+    font-weight: 900;
+  }
+  
+  .ext-information strong {
+    color: var(--ext-text);
+    font-size: 14px;
+  }
+  
+  .ext-information p {
+    margin: 6px 0 0;
+  
+    color: var(--ext-text-light);
+  
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  
+  /* ============================================================
+     STATISTIQUES
+     ============================================================ */
+  
+  .ext-statistics {
+    display: grid;
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  
+    margin-bottom: 22px;
+  }
+  
+  .ext-statistics article {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  
+    min-height: 100px;
+  
+    padding: 19px;
+  
+    border: 1px solid var(--ext-border);
+    border-radius: 14px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--ext-shadow);
+  }
+  
+  .ext-statistics span {
+    color: var(--ext-text-light);
+  
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  
+  .ext-statistics strong {
+    color: var(--ext-text);
+  
+    font-size: 28px;
+    font-weight: 850;
+  }
+  
+  /* ============================================================
+     PANNEAUX
+     ============================================================ */
+  
+  .ext-filter-panel,
+  .ext-results-panel {
+    margin-bottom: 22px;
+    padding: 23px;
+  
+    border: 1px solid var(--ext-border);
+    border-radius: 15px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--ext-shadow);
+  }
+  
+  .ext-filter-heading,
+  .ext-results-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  
+    margin-bottom: 21px;
+  }
+  
+  .ext-filter-heading h2,
+  .ext-results-header h2 {
+    margin: 0;
+  
+    color: var(--ext-text);
+  
+    font-size: 18px;
+    font-weight: 850;
+  }
+  
+  .ext-filter-heading p,
+  .ext-results-header p {
+    margin: 7px 0 0;
+  
+    color: var(--ext-text-light);
+  
+    font-size: 12px;
+  }
+  
+  .ext-filter-heading > button,
+  .ext-results-header > button {
+    padding: 8px 13px;
+  
+    border: 1px solid #d4d2eb;
+    border-radius: 8px;
+  
+    background: #ffffff;
+    color: var(--ext-primary);
+  
+    font-size: 12px;
+    font-weight: 750;
+  
+    cursor: pointer;
+  }
+  
+  .ext-filter-heading > button:hover,
+  .ext-results-header > button:hover {
+    background: var(--ext-primary-light);
+  }
+  
+  /* ============================================================
+     FILTRES
+     ============================================================ */
+  
+  .ext-filters {
+    display: grid;
+    grid-template-columns:
+      repeat(4, minmax(170px, 1fr));
+    gap: 16px;
+  }
+  
+  .ext-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  
+    min-width: 0;
+  }
+  
+  .ext-filter-field label {
+    color: #31323a;
+  
+    font-size: 12px;
+    font-weight: 750;
+  }
+  
+  .ext-filter-field select,
+  .ext-filter-field input {
+    width: 100%;
+    min-height: 45px;
+  
+    padding: 10px 13px;
+  
+    border: 1px solid #d9dbe2;
+    border-radius: 9px;
+  
+    outline: none;
+  
+    background: #ffffff;
+    color: #24252d;
+  
+    font-size: 13px;
+  }
+  
+  .ext-filter-field select:focus,
+  .ext-filter-field input:focus {
+    border-color: var(--ext-primary);
+  
+    box-shadow:
+      0 0 0 3px rgba(41, 33, 151, 0.11);
+  }
+  
+  .ext-search-field {
+    grid-column: span 4;
+  }
+  
+  /* ============================================================
+     GRILLE
+     ============================================================ */
+  
+  .ext-grid {
+    display: grid;
+    grid-template-columns:
+      repeat(3, minmax(250px, 1fr));
+    gap: 19px;
+  }
+  
+  /* ============================================================
+     CARTE
+     ============================================================ */
+  
+  .ext-card {
+    display: flex;
+    flex-direction: column;
+  
+    min-width: 0;
+    min-height: 370px;
+  
+    padding: 19px;
+  
+    border: 1px solid var(--ext-border);
+    border-radius: 14px;
+  
+    background: #ffffff;
+  
+    box-shadow:
+      0 5px 18px rgba(26, 28, 55, 0.06);
+  
+    transition:
+      transform 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  
+  .ext-card:hover {
+    transform: translateY(-4px);
+  
+    border-color: #c9c6ed;
+  
+    box-shadow:
+      0 14px 30px rgba(41, 33, 151, 0.1);
+  }
+  
+  .ext-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  
+    margin-bottom: 20px;
+  }
+  
+  .ext-category {
+    max-width: 60%;
+  
+    padding: 6px 10px;
+  
+    overflow: hidden;
+  
+    border-radius: 20px;
+  
+    background: var(--ext-primary-light);
+    color: var(--ext-primary);
+  
+    font-size: 10px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .ext-available-badge {
+    padding: 6px 9px;
+  
+    border-radius: 20px;
+  
+    background: var(--ext-success-light);
+    color: var(--ext-success);
+  
+    font-size: 10px;
+    font-weight: 800;
+  }
+  
+  .ext-card-content {
+    min-height: 80px;
+  }
+  
+  .ext-card-content h3 {
+    margin: 0;
+  
+    color: var(--ext-text);
+  
+    font-size: 18px;
+    font-weight: 850;
+    line-height: 1.3;
+  }
+  
+  .ext-card-content p {
+    margin: 10px 0 0;
+  
+    color: var(--ext-text-light);
+  
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  
+  /* ============================================================
+     STOCK LOCAL
+     ============================================================ */
+  
+  .ext-local-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  
+    margin: 16px 0 10px;
+    padding: 13px;
+  
+    border-radius: 10px;
+  
+    background: #f8f8fb;
+  }
+  
+  .ext-local-status > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .ext-local-status div span {
+    color: var(--ext-text-light);
+    font-size: 10px;
+  }
+  
+  .ext-local-status div strong {
+    color: var(--ext-text);
+    font-size: 18px;
+  }
+  
+  .ext-status {
+    padding: 6px 9px;
+  
+    border-radius: 20px;
+  
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  
+  .ext-status-faible {
+    background: var(--ext-warning-light);
+    color: var(--ext-warning);
+  }
+  
+  .ext-status-rupture {
+    background: var(--ext-danger-light);
+    color: var(--ext-danger);
+  }
+  
+  .ext-status-suffisant {
+    background: var(--ext-success-light);
+    color: var(--ext-success);
+  }
+  
+  /* ============================================================
+     QUANTITÉ SOURCE
+     ============================================================ */
+  
+  .ext-source-stock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  
+    margin-bottom: 17px;
+    padding: 13px;
+  
+    border: 1px solid #dcdaf1;
+    border-radius: 10px;
+  
+    background: #faf9ff;
+  }
+  
+  .ext-source-stock span {
+    color: var(--ext-text-light);
+  
+    font-size: 11px;
+  }
+  
+  .ext-source-stock strong {
+    color: var(--ext-primary);
+  
+    font-size: 23px;
+    font-weight: 900;
+  }
+  
+  /* ============================================================
+     ZONE DE COMMANDE
+     ============================================================ */
+  
+  .ext-order-zone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  
+    margin-top: auto;
+  }
+  
+  .ext-quantity-control {
+    display: grid;
+    grid-template-columns: 34px 45px 34px;
+  
+    min-height: 42px;
+  
+    overflow: hidden;
+  
+    border: 1px solid #d6d8df;
+    border-radius: 9px;
+  }
+  
+  .ext-quantity-control button {
+    border: 0;
+  
+    background: #f4f4f8;
+    color: var(--ext-primary);
+  
+    font-size: 18px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  }
+  
+  .ext-quantity-control button:hover:not(:disabled) {
+    background: var(--ext-primary-light);
+  }
+  
+  .ext-quantity-control button:disabled {
+    color: #b8bac1;
+    cursor: not-allowed;
+  }
+  
+  .ext-quantity-control input {
+    width: 100%;
+    min-width: 0;
+  
+    border: 0;
+    border-right: 1px solid #e0e1e6;
+    border-left: 1px solid #e0e1e6;
+  
+    outline: none;
+  
+    color: var(--ext-text);
+  
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+  
+    appearance: textfield;
+  }
+  
+  .ext-quantity-control input::-webkit-inner-spin-button,
+  .ext-quantity-control input::-webkit-outer-spin-button {
+    appearance: none;
+  }
+  
+  .ext-add-button {
+    flex: 1;
+    min-height: 42px;
+  
+    padding: 10px 12px;
+  
+    border: 0;
+    border-radius: 9px;
+  
+    background: var(--ext-primary);
+    color: #ffffff;
+  
+    font-size: 12px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  }
+  
+  .ext-add-button:hover {
+    background: var(--ext-primary-dark);
+  }
+  
+  /* ============================================================
+     ÉTAT VIDE
+     ============================================================ */
+  
+  .ext-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  
+    min-height: 250px;
+  
+    padding: 30px;
+  
+    border: 1px dashed #d5d7df;
+    border-radius: 11px;
+  
+    background: #fafafd;
+  
+    text-align: center;
+  }
+  
+  .ext-empty strong {
+    color: var(--ext-text);
+  }
+  
+  .ext-empty p {
+    max-width: 500px;
+  
+    margin: 0;
+  
+    color: var(--ext-text-light);
+  
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  
+  .ext-empty button {
+    margin-top: 8px;
+    padding: 10px 15px;
+  
+    border: 0;
+    border-radius: 8px;
+  
+    background: var(--ext-primary);
+    color: #ffffff;
+  
+    font-size: 12px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  }
+  
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  
+  @media (max-width: 1250px) {
+    .ext-filters {
+      grid-template-columns:
+        repeat(2, minmax(190px, 1fr));
+    }
+  
+    .ext-search-field {
+      grid-column: span 2;
+    }
+  
+    .ext-grid {
+      grid-template-columns:
+        repeat(2, minmax(250px, 1fr));
+    }
+  }
+  
+  @media (max-width: 1050px) {
+    .ext-statistics {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .ext-sidebar {
+      width: 88px;
+  
+      padding: 22px 12px;
+    }
+  
+    .ext-main {
+      width: calc(100% - 88px);
+  
+      margin-left: 88px;
+  
+      padding: 28px 24px 45px;
+    }
+  
+    .ext-sidebar-brand {
+      justify-content: center;
+  
+      padding: 0 0 25px;
+    }
+  
+    .ext-sidebar-brand div:last-child {
+      display: none;
+    }
+  
+    .ext-menu button {
+      justify-content: center;
+  
+      padding: 11px;
+  
+      font-size: 0;
+    }
+  
+    .ext-menu button span {
+      width: auto;
+  
+      font-size: 22px;
+    }
+  
+    .ext-logout {
+      padding: 11px 4px;
+  
+      font-size: 0;
+    }
+  
+    .ext-logout::before {
+      content: "↪";
+  
+      font-size: 21px;
+    }
+  }
+  
+  @media (max-width: 700px) {
+    .ext-sidebar {
+      position: relative;
+  
+      width: 100%;
+      height: auto;
+  
+      padding: 15px 17px;
+    }
+  
+    .ext-sidebar > div {
+      width: 100%;
+    }
+  
+    .ext-sidebar-brand {
+      justify-content: flex-start;
+  
+      padding: 0 0 14px;
+    }
+  
+    .ext-sidebar-brand div:last-child {
+      display: flex;
+    }
+  
+    .ext-menu {
+      flex-direction: row;
+  
+      width: 100%;
+  
+      overflow-x: auto;
+    }
+  
+    .ext-menu button {
+      width: auto;
+      min-width: 48px;
+      flex-shrink: 0;
+  
+      font-size: 0;
+    }
+  
+    .ext-logout {
+      position: absolute;
+      top: 17px;
+      right: 17px;
+  
+      width: auto;
+      min-height: 39px;
+  
+      margin: 0;
+      padding: 8px 12px;
+  
+      font-size: 12px;
+    }
+  
+    .ext-logout::before {
+      content: none;
+    }
+  
+    .ext-main {
+      width: 100%;
+  
+      margin-left: 0;
+  
+      padding: 24px 17px 40px;
+    }
+  
+    .ext-header {
+      align-items: flex-start;
+    }
+  
+    .ext-filters,
+    .ext-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .ext-search-field {
+      grid-column: auto;
+    }
+  
+    .ext-filter-heading,
+    .ext-results-header {
+      flex-direction: column;
+    }
+  
+    .ext-filter-heading > button,
+    .ext-results-header > button {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 450px) {
+    .ext-header {
+      flex-direction: column;
+    }
+  
+    .ext-cart-button {
+      width: 100%;
+      justify-content: center;
+    }
+  
+    .ext-statistics {
+      grid-template-columns: 1fr;
+    }
+  
+    .ext-filter-panel,
+    .ext-results-panel {
+      padding: 17px;
+    }
+  
+    .ext-order-zone {
+      flex-direction: column;
+    }
+  
+    .ext-quantity-control,
+    .ext-add-button {
+      width: 100%;
+    }
+  
+    .ext-quantity-control {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+  

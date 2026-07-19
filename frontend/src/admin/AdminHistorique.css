@@ -1,61 +1,1374 @@
-.hist-page {
-    padding: 30px;
-    background: #f1f5f9;
-    min-height: 100vh;
-    font-family: "Segoe UI", sans-serif;
+/* ============================================================
+   Fichier : AdminHistorique.css
+   Rôle : style de la page historique administrateur
+   ============================================================ */
+
+/* ============================================================
+   VARIABLES
+   ============================================================ */
+
+   :root {
+    --ah-primary: #292197;
+    --ah-primary-dark: #1f1978;
+    --ah-primary-light: #efeffb;
+  
+    --ah-background: #f5f6fa;
+    --ah-white: #ffffff;
+  
+    --ah-text: #171821;
+    --ah-text-light: #6f7280;
+  
+    --ah-border: #e3e5ec;
+  
+    --ah-success: #168447;
+    --ah-success-light: #edf9f2;
+  
+    --ah-warning: #b26a00;
+    --ah-warning-light: #fff6e8;
+  
+    --ah-danger: #cf3030;
+    --ah-danger-light: #fff0f0;
+  
+    --ah-info: #2670c9;
+    --ah-info-light: #edf5ff;
+  
+    --ah-shadow:
+      0 7px 24px rgba(25, 27, 53, 0.07);
   }
   
-  /* HEADER */
-  .hist-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+  /* ============================================================
+     RÉINITIALISATION
+     ============================================================ */
+  
+  .ah-layout,
+  .ah-layout * {
+    box-sizing: border-box;
   }
   
-  .hist-header h2 {
-    color: #0d2b5e;
-  }
+  /* ============================================================
+     CHARGEMENT
+     ============================================================ */
   
-  .hist-header input {
-    padding: 10px;
-    border-radius: 10px;
-    border: 1px solid #ddd;
-  }
-  
-  /* TABS */
-  .hist-tabs {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-  
-  .hist-tabs button {
-    padding: 10px 14px;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-    background: #e5e7eb;
-    font-weight: 600;
-  }
-  
-  .hist-tabs button.active {
-    background: #1a4a8a;
-    color: white;
-  }
-  
-  /* LIST */
-  .hist-list {
+  .ah-loading {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    align-items: center;
+    justify-content: center;
+  
+    width: 100%;
+    min-height: 100vh;
+  
+    background: var(--ah-background);
+    color: var(--ah-text-light);
+  
+    font-family: Arial, Helvetica, sans-serif;
   }
   
-  /* CARD */
-  .hist-card {
-    background: white;
-    padding: 15px;
+  .ah-loader {
+    width: 42px;
+    height: 42px;
+  
+    margin-bottom: 16px;
+  
+    border: 4px solid #dddded;
+    border-top-color: var(--ah-primary);
+    border-radius: 50%;
+  
+    animation: ah-spin 0.8s linear infinite;
+  }
+  
+  @keyframes ah-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* ============================================================
+     STRUCTURE PRINCIPALE
+     ============================================================ */
+  
+  .ah-layout {
+    width: 100%;
+    min-height: 100vh;
+  
+    margin: 0;
+    padding: 0;
+  
+    background: var(--ah-background);
+    color: var(--ah-text);
+  
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  /* ============================================================
+     SIDEBAR
+     ============================================================ */
+  
+  .ah-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+  
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  
+    width: 250px;
+    height: 100vh;
+  
+    padding: 28px 18px 24px;
+  
+    overflow-y: auto;
+  
+    background: linear-gradient(
+      180deg,
+      #241c91 0%,
+      #1d176f 100%
+    );
+  
+    color: #ffffff;
+  }
+  
+  .ah-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  
+    padding: 0 8px 28px;
+  
+    border-bottom:
+      1px solid rgba(255, 255, 255, 0.14);
+  }
+  
+  .ah-sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+  
+    border-radius: 13px;
+  
+    background: #ffffff;
+    color: var(--ah-primary);
+  
+    font-size: 23px;
+    font-weight: 900;
+  
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.16);
+  }
+  
+  .ah-sidebar-brand > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  
+    min-width: 0;
+  }
+  
+  .ah-sidebar-brand strong {
+    color: #ffffff;
+  
+    font-size: 19px;
+    font-weight: 800;
+  }
+  
+  .ah-sidebar-brand span {
+    color: rgba(255, 255, 255, 0.68);
+  
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    white-space: nowrap;
+  }
+  
+  /* ============================================================
+     MENU
+     ============================================================ */
+  
+  .ah-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  
+    margin-top: 28px;
+  }
+  
+  .ah-menu button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  
+    width: 100%;
+    min-height: 47px;
+  
+    padding: 11px 14px;
+  
+    border: 0;
+    border-radius: 10px;
+  
+    background: transparent;
+    color: rgba(255, 255, 255, 0.77);
+  
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+  
+  .ah-menu button span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 23px;
+    flex-shrink: 0;
+  
+    color: inherit;
+  
+    font-size: 20px;
+  }
+  
+  .ah-menu button:hover {
+    transform: translateX(3px);
+  
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+  
+  .ah-menu .ah-menu-active {
+    background: #ffffff;
+    color: var(--ah-primary);
+  
+    box-shadow:
+      0 8px 20px rgba(9, 7, 52, 0.2);
+  }
+  
+  .ah-menu .ah-menu-active:hover {
+    transform: none;
+  
+    background: #ffffff;
+    color: var(--ah-primary);
+  }
+  
+  /* ============================================================
+     DÉCONNEXION
+     ============================================================ */
+  
+  .ah-logout {
+    width: 100%;
+    min-height: 44px;
+  
+    margin-top: 30px;
+    padding: 11px 15px;
+  
+    border:
+      1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+  
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+  
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease,
+      border-color 160ms ease;
+  }
+  
+  .ah-logout:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+  
+    background: rgba(255, 255, 255, 0.14);
+  }
+  
+  /* ============================================================
+     CONTENU PRINCIPAL
+     ============================================================ */
+  
+  .ah-main {
+    width: calc(100% - 250px);
+    min-width: 0;
+    min-height: 100vh;
+  
+    margin-left: 250px;
+    padding: 32px 38px 55px;
+  
+    overflow-x: hidden;
+  
+    background: var(--ah-background);
+  }
+  
+  /* ============================================================
+     EN-TÊTE
+     ============================================================ */
+  
+  .ah-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  
+    margin-bottom: 26px;
+  }
+  
+  .ah-header-label {
+    margin: 0 0 7px;
+  
+    color: var(--ah-primary);
+  
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+  }
+  
+  .ah-header h1 {
+    margin: 0;
+  
+    color: var(--ah-text);
+  
+    font-size: clamp(27px, 3vw, 37px);
+    font-weight: 850;
+    line-height: 1.15;
+  }
+  
+  .ah-header-description {
+    max-width: 670px;
+  
+    margin: 9px 0 0;
+  
+    color: var(--ah-text-light);
+  
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .ah-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  
+    flex-shrink: 0;
+  }
+  
+  /* ============================================================
+     UTILISATEUR
+     ============================================================ */
+  
+  .ah-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  
+    min-width: 195px;
+  
+    padding: 10px 14px;
+  
+    border: 1px solid var(--ah-border);
+    border-radius: 13px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--ah-shadow);
+  }
+  
+  .ah-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+  
+    border-radius: 50%;
+  
+    background: var(--ah-primary-light);
+    color: var(--ah-primary);
+  
+    font-size: 19px;
+    font-weight: 900;
+  }
+  
+  .ah-user > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  
+    min-width: 0;
+  }
+  
+  .ah-user strong {
+    overflow: hidden;
+  
+    color: var(--ah-text);
+  
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .ah-user span {
+    color: var(--ah-text-light);
+  
+    font-size: 11px;
+  }
+  
+  /* ============================================================
+     BOUTON ACTUALISER
+     ============================================================ */
+  
+  .ah-refresh-button {
+    min-height: 46px;
+  
+    padding: 11px 17px;
+  
+    border: 0;
+    border-radius: 10px;
+  
+    background: var(--ah-primary);
+    color: #ffffff;
+  
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 8px 20px rgba(41, 33, 151, 0.2);
+  
+    transition:
+      background 160ms ease,
+      transform 160ms ease;
+  }
+  
+  .ah-refresh-button:hover {
+    transform: translateY(-2px);
+  
+    background: var(--ah-primary-dark);
+  }
+  
+  /* ============================================================
+     MESSAGES
+     ============================================================ */
+  
+  .ah-message {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  
+    margin-bottom: 21px;
+    padding: 14px 17px;
+  
+    border-radius: 10px;
+  
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  
+  .ah-message-error {
+    border: 1px solid #efb6b6;
+  
+    background: var(--ah-danger-light);
+    color: #9f2222;
+  }
+  
+  .ah-message button {
+    flex-shrink: 0;
+  
+    border: 0;
+  
+    background: transparent;
+    color: inherit;
+  
+    font-size: 21px;
+  
+    cursor: pointer;
+  }
+  
+  /* ============================================================
+     STATISTIQUES
+     ============================================================ */
+  
+  .ah-statistics {
+    display: grid;
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+    gap: 17px;
+  
+    margin-bottom: 23px;
+  }
+  
+  .ah-statistics article {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  
+    min-width: 0;
+    min-height: 105px;
+  
+    padding: 18px;
+  
+    border: 1px solid var(--ah-border);
+    border-radius: 14px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--ah-shadow);
+  }
+  
+  .ah-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+  
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  
+    background: var(--ah-primary-light);
+    color: var(--ah-primary);
+  
+    font-size: 21px;
+    font-weight: 900;
+  }
+  
+  .ah-statistics article > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  
+    min-width: 0;
+  }
+  
+  .ah-statistics span {
+    color: var(--ah-text-light);
+  
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  
+  .ah-statistics strong {
+    color: var(--ah-text);
+  
+    font-size: 25px;
+    font-weight: 900;
+  }
+  
+  /* ============================================================
+     ONGLETS
+     ============================================================ */
+  
+  .ah-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  
+    margin-bottom: 20px;
+    padding: 7px;
+  
+    overflow-x: auto;
+  
+    border: 1px solid var(--ah-border);
+    border-radius: 12px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--ah-shadow);
+  }
+  
+  .ah-tabs button {
+    min-height: 42px;
+    flex: 1;
+  
+    padding: 10px 15px;
+  
+    border: 0;
+    border-radius: 8px;
+  
+    background: transparent;
+    color: var(--ah-text-light);
+  
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease,
+      color 160ms ease;
+  }
+  
+  .ah-tabs button:hover {
+    background: #f4f4fb;
+    color: var(--ah-primary);
+  }
+  
+  .ah-tabs .ah-tab-active {
+    background: var(--ah-primary);
+    color: #ffffff;
+  
+    box-shadow:
+      0 6px 16px rgba(41, 33, 151, 0.2);
+  }
+  
+  .ah-tabs .ah-tab-active:hover {
+    background: var(--ah-primary-dark);
+    color: #ffffff;
+  }
+  
+  /* ============================================================
+     PANNEAUX
+     ============================================================ */
+  
+  .ah-panel {
+    min-width: 0;
+  
+    margin-bottom: 22px;
+    padding: 23px;
+  
+    border: 1px solid var(--ah-border);
+    border-radius: 15px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--ah-shadow);
+  }
+  
+  .ah-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  
+    margin-bottom: 20px;
+  }
+  
+  .ah-panel-header h2 {
+    margin: 0;
+  
+    color: var(--ah-text);
+  
+    font-size: 18px;
+    font-weight: 850;
+  }
+  
+  .ah-panel-header p {
+    margin: 6px 0 0;
+  
+    color: var(--ah-text-light);
+  
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  
+  /* ============================================================
+     BOUTON RÉINITIALISER
+     ============================================================ */
+  
+  .ah-reset-button {
+    min-height: 39px;
+  
+    padding: 9px 14px;
+  
+    border: 1px solid var(--ah-border);
+    border-radius: 8px;
+  
+    background: #ffffff;
+    color: var(--ah-text-light);
+  
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  
+    transition:
+      border-color 160ms ease,
+      color 160ms ease,
+      background 160ms ease;
+  }
+  
+  .ah-reset-button:hover {
+    border-color: var(--ah-primary);
+  
+    background: var(--ah-primary-light);
+    color: var(--ah-primary);
+  }
+  
+  /* ============================================================
+     FILTRES
+     ============================================================ */
+  
+  .ah-filters {
+    display: grid;
+    grid-template-columns:
+      minmax(220px, 1.5fr)
+      minmax(180px, 0.8fr)
+      minmax(180px, 0.8fr);
+    gap: 16px;
+  }
+  
+  .ah-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  
+    min-width: 0;
+  }
+  
+  .ah-filter-field label {
+    color: #31323a;
+  
+    font-size: 11px;
+    font-weight: 750;
+  }
+  
+  .ah-filter-field input,
+  .ah-filter-field select {
+    width: 100%;
+    min-height: 45px;
+  
+    padding: 10px 13px;
+  
+    border: 1px solid #d9dbe2;
+    border-radius: 9px;
+  
+    outline: none;
+  
+    background: #ffffff;
+    color: #24252d;
+  
+    font-family: inherit;
+    font-size: 12px;
+  
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  
+  .ah-filter-field input:focus,
+  .ah-filter-field select:focus {
+    border-color: var(--ah-primary);
+  
+    box-shadow:
+      0 0 0 3px rgba(41, 33, 151, 0.11);
+  }
+  
+  .ah-filter-field input::placeholder {
+    color: #9a9ca5;
+  }
+  
+  /* ============================================================
+     TABLEAU
+     ============================================================ */
+  
+  .ah-table-wrapper {
+    width: 100%;
+  
+    overflow-x: auto;
+  
+    border: 1px solid var(--ah-border);
+    border-radius: 11px;
+  }
+  
+  .ah-table {
+    width: 100%;
+    min-width: 780px;
+  
+    border-collapse: collapse;
+  
+    background: #ffffff;
+  }
+  
+  .ah-table thead {
+    background: #f8f8fc;
+  }
+  
+  .ah-table th {
+    padding: 13px 15px;
+  
+    border-bottom: 1px solid var(--ah-border);
+  
+    color: #555863;
+  
+    font-size: 10px;
+    font-weight: 850;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    white-space: nowrap;
+  }
+  
+  .ah-table td {
+    padding: 14px 15px;
+  
+    border-bottom: 1px solid #eceef3;
+  
+    color: var(--ah-text);
+  
+    font-size: 12px;
+    line-height: 1.45;
+    vertical-align: middle;
+  }
+  
+  .ah-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  
+  .ah-table tbody tr {
+    transition:
+      background 150ms ease;
+  }
+  
+  .ah-table tbody tr:hover {
+    background: #fafafd;
+  }
+  
+  /* ============================================================
+     BADGES DE STATUT
+     ============================================================ */
+  
+  .ah-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-width: 82px;
+  
+    padding: 7px 10px;
+  
+    border-radius: 20px;
+  
+    font-size: 10px;
+    font-weight: 850;
+    white-space: nowrap;
+  }
+  
+  .ah-status-en_attente {
+    background: var(--ah-warning-light);
+    color: var(--ah-warning);
+  }
+  
+  .ah-status-validee,
+  .ah-status-livree {
+    background: var(--ah-success-light);
+    color: var(--ah-success);
+  }
+  
+  .ah-status-refusee,
+  .ah-status-annulee {
+    background: var(--ah-danger-light);
+    color: var(--ah-danger);
+  }
+  
+  .ah-status-inconnu {
+    background: #f0f1f4;
+    color: #70727b;
+  }
+  
+  /* ============================================================
+     ÉTAT VIDE
+     ============================================================ */
+  
+  .ah-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    min-height: 240px;
+  
+    padding: 35px 20px;
+  
+    text-align: center;
+  }
+  
+  .ah-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 58px;
+    height: 58px;
+  
+    margin-bottom: 15px;
+  
+    border-radius: 16px;
+  
+    background: var(--ah-primary-light);
+    color: var(--ah-primary);
+  
+    font-size: 27px;
+    font-weight: 900;
+  }
+  
+  .ah-empty strong {
+    color: var(--ah-text);
+  
+    font-size: 15px;
+    font-weight: 850;
+  }
+  
+  .ah-empty p {
+    max-width: 420px;
+  
+    margin: 8px 0 0;
+  
+    color: var(--ah-text-light);
+  
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  
+  /* ============================================================
+     TIMELINE DE SÉCURITÉ
+     ============================================================ */
+  
+  .ah-timeline {
+    position: relative;
+  
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .ah-timeline::before {
+    content: "";
+  
+    position: absolute;
+    top: 22px;
+    bottom: 22px;
+    left: 21px;
+  
+    width: 2px;
+  
+    background: #e4e3f2;
+  }
+  
+  .ah-timeline-item {
+    position: relative;
+    z-index: 1;
+  
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  
+    padding: 14px 0;
+  }
+  
+  .ah-timeline-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+  
+    background: var(--ah-primary-light);
+    color: var(--ah-primary);
+  
+    font-size: 18px;
+    font-weight: 900;
+  
+    box-shadow:
+      0 0 0 1px #deddec;
+  }
+  
+  .ah-timeline-content {
+    flex: 1;
+    min-width: 0;
+  
+    padding: 15px 17px;
+  
+    border: 1px solid var(--ah-border);
+    border-radius: 11px;
+  
+    background: #fafafd;
+  
+    transition:
+      border-color 160ms ease,
+      background 160ms ease,
+      transform 160ms ease;
+  }
+  
+  .ah-timeline-content:hover {
+    transform: translateX(2px);
+  
+    border-color: #cfcee8;
+    background: #ffffff;
+  }
+  
+  .ah-timeline-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  
+  .ah-timeline-heading > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  
+    min-width: 0;
+  }
+  
+  .ah-timeline-heading strong {
+    color: var(--ah-text);
+  
+    font-size: 13px;
+    font-weight: 850;
+    text-transform: capitalize;
+  }
+  
+  .ah-timeline-heading span {
+    color: var(--ah-text-light);
+  
+    font-size: 11px;
+  }
+  
+  .ah-timeline-heading time {
+    flex-shrink: 0;
+  
+    color: var(--ah-text-light);
+  
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  
+  .ah-timeline-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  
+    margin-top: 12px;
+  }
+  
+  .ah-timeline-details span {
+    display: inline-flex;
+    align-items: center;
+  
+    padding: 6px 10px;
+  
+    border-radius: 20px;
+  
+    background: var(--ah-primary-light);
+    color: var(--ah-primary);
+  
+    font-size: 10px;
+    font-weight: 750;
+  }
+  
+  /* ============================================================
+     ÉCRANS MOYENS
+     ============================================================ */
+  
+  @media (max-width: 1200px) {
+    .ah-statistics {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  
+    .ah-header {
+      align-items: flex-start;
+    }
+  
+    .ah-header-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .ah-refresh-button {
+      width: 100%;
+    }
+  }
+  
+  /* ============================================================
+     TABLETTE
+     ============================================================ */
+  
+  @media (max-width: 900px) {
+    .ah-sidebar {
+      width: 88px;
+  
+      padding: 22px 12px;
+    }
+  
+    .ah-main {
+      width: calc(100% - 88px);
+  
+      margin-left: 88px;
+      padding: 28px 24px 45px;
+    }
+  
+    .ah-sidebar-brand {
+      justify-content: center;
+  
+      padding: 0 0 25px;
+    }
+  
+    .ah-sidebar-brand > div:last-child {
+      display: none;
+    }
+  
+    .ah-menu button {
+      justify-content: center;
+  
+      padding: 11px;
+  
+      font-size: 0;
+    }
+  
+    .ah-menu button span {
+      width: auto;
+  
+      font-size: 22px;
+    }
+  
+    .ah-logout {
+      padding: 11px 4px;
+  
+      font-size: 0;
+    }
+  
+    .ah-logout::before {
+      content: "↪";
+  
+      font-size: 21px;
+    }
+  
+    .ah-user {
+      min-width: auto;
+    }
+  
+    .ah-user > div:last-child {
+      display: none;
+    }
+  
+    .ah-filters {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  
+    .ah-filter-field:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+  
+  /* ============================================================
+     MOBILE
+     ============================================================ */
+  
+  @media (max-width: 700px) {
+    .ah-layout {
+      display: block;
+    }
+  
+    .ah-sidebar {
+      position: relative;
+  
+      width: 100%;
+      height: auto;
+  
+      padding: 15px 17px;
+  
+      overflow: visible;
+    }
+  
+    .ah-sidebar > div {
+      width: 100%;
+    }
+  
+    .ah-sidebar-brand {
+      justify-content: flex-start;
+  
+      padding: 0 0 14px;
+  
+      border-bottom:
+        1px solid rgba(255, 255, 255, 0.13);
+    }
+  
+    .ah-sidebar-brand > div:last-child {
+      display: flex;
+    }
+  
+    .ah-menu {
+      flex-direction: row;
+      gap: 7px;
+  
+      width: 100%;
+      margin-top: 14px;
+      padding-bottom: 4px;
+  
+      overflow-x: auto;
+    }
+  
+    .ah-menu button {
+      justify-content: center;
+  
+      width: auto;
+      min-width: 48px;
+      min-height: 44px;
+      flex-shrink: 0;
+  
+      padding: 10px 13px;
+  
+      font-size: 0;
+    }
+  
+    .ah-menu button span {
+      width: auto;
+  
+      font-size: 20px;
+    }
+  
+    .ah-logout {
+      position: absolute;
+      top: 17px;
+      right: 17px;
+  
+      width: auto;
+      min-height: 39px;
+  
+      margin: 0;
+      padding: 8px 12px;
+  
+      font-size: 12px;
+    }
+  
+    .ah-logout::before {
+      content: none;
+    }
+  
+    .ah-main {
+      width: 100%;
+  
+      margin-left: 0;
+      padding: 24px 17px 40px;
+    }
+  
+    .ah-header {
+      flex-direction: column;
+    }
+  
+    .ah-header-actions {
+      width: 100%;
+    }
+  
+    .ah-user {
+      width: 100%;
+    }
+  
+    .ah-user > div:last-child {
+      display: flex;
+    }
+  
+    .ah-statistics {
+      grid-template-columns: 1fr;
+    }
+  
+    .ah-tabs {
+      justify-content: flex-start;
+    }
+  
+    .ah-tabs button {
+      min-width: 150px;
+      flex: none;
+    }
+  
+    .ah-panel {
+      padding: 18px;
+    }
+  
+    .ah-panel-header {
+      align-items: flex-start;
+    }
+  
+    .ah-filters {
+      grid-template-columns: 1fr;
+    }
+  
+    .ah-filter-field:first-child {
+      grid-column: auto;
+    }
+  
+    .ah-timeline-heading {
+      flex-direction: column;
+      gap: 8px;
+    }
+  
+    .ah-timeline-heading time {
+      white-space: normal;
+    }
+  }
+  
+  /* ============================================================
+     PETITS TÉLÉPHONES
+     ============================================================ */
+  
+  @media (max-width: 450px) {
+    .ah-header h1 {
+      font-size: 27px;
+    }
+  
+    .ah-user {
+      display: none;
+    }
+  
+    .ah-panel-header {
+      flex-direction: column;
+    }
+  
+    .ah-reset-button {
+      width: 100%;
+    }
+  
+    .ah-timeline::before {
+      left: 18px;
+    }
+  
+    .ah-timeline-item {
+      gap: 12px;
+    }
+  
+    .ah-timeline-icon {
+      width: 38px;
+      height: 38px;
+  
+      font-size: 15px;
+    }
+  
+    .ah-timeline-content {
+      padding: 13px;
+    }
   }
   

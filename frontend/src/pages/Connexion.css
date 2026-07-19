@@ -1,0 +1,491 @@
+/* ============================================================
+   PAGE DE CONNEXION
+   ============================================================ */
+
+   .connexion-page {
+    display: grid;
+    grid-template-columns: 38% 62%;
+  
+    width: 100%;
+    min-height: 100vh;
+  
+    margin: 0;
+    padding: 0;
+  
+    background: #ffffff;
+    color: #171717;
+  
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  /* ============================================================
+     PARTIE GAUCHE
+     ============================================================ */
+  
+  .connexion-left {
+    position: relative;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-height: 100vh;
+    padding: 50px;
+  
+    overflow: hidden;
+  
+    background: linear-gradient(
+      145deg,
+      #211983 0%,
+      #292197 55%,
+      #3127a8 100%
+    );
+  
+    color: #ffffff;
+    text-align: center;
+  }
+  
+  .connexion-left::before,
+  .connexion-left::after {
+    position: absolute;
+  
+    width: 320px;
+    height: 320px;
+  
+    border-radius: 50%;
+  
+    background: rgba(255, 255, 255, 0.035);
+  
+    content: "";
+  }
+  
+  .connexion-left::before {
+    top: -130px;
+    left: -130px;
+  }
+  
+  .connexion-left::after {
+    right: -150px;
+    bottom: -150px;
+  }
+  
+  .connexion-brand {
+    position: relative;
+    z-index: 1;
+  
+    width: 100%;
+    max-width: 470px;
+  }
+  
+  .connexion-brand h1 {
+    margin: 0;
+  
+    color: #ffffff;
+  
+    font-size: clamp(40px, 4vw, 60px);
+    font-weight: 800;
+    line-height: 1.08;
+  }
+  
+  .connexion-brand h1 span {
+    display: block;
+  }
+  
+  .connexion-brand p {
+    margin: 42px 0 0;
+  
+    color: rgba(255, 255, 255, 0.82);
+  
+    font-family: "Courier New", Courier, monospace;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  
+  /* ============================================================
+     PARTIE DROITE
+     ============================================================ */
+  
+  .connexion-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-width: 0;
+    min-height: 100vh;
+  
+    padding: 45px 60px;
+  
+    background: #ffffff;
+  }
+  
+  .connexion-content {
+    width: 100%;
+    max-width: 480px;
+  
+    margin: 0 auto;
+  }
+  
+  /* ============================================================
+     RETOUR À L'ACCUEIL
+     ============================================================ */
+  
+  .connexion-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  
+    margin: 0 0 42px;
+    padding: 8px 0;
+  
+    border: 0;
+  
+    background: transparent;
+    color: #292197;
+  
+    font-size: 14px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  }
+  
+  .connexion-back span {
+    font-size: 20px;
+    line-height: 1;
+  }
+  
+  .connexion-back:hover {
+    text-decoration: underline;
+  }
+  
+  /* ============================================================
+     EN-TÊTE
+     ============================================================ */
+  
+  .connexion-header {
+    margin-bottom: 34px;
+    text-align: center;
+  }
+  
+  .connexion-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 68px;
+    height: 68px;
+  
+    margin: 0 auto 17px;
+  
+    border-radius: 18px;
+  
+    background: #292197;
+    color: #ffffff;
+  
+    font-size: 32px;
+    font-weight: 800;
+  
+    box-shadow: 0 10px 24px rgba(41, 33, 151, 0.24);
+  }
+  
+  .connexion-header h2 {
+    margin: 0;
+  
+    color: #141414;
+  
+    font-size: 36px;
+    font-weight: 800;
+  }
+  
+  .connexion-header p {
+    margin: 11px 0 0;
+  
+    color: #686b73;
+  
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  
+  /* ============================================================
+     FORMULAIRE
+     ============================================================ */
+  
+  .connexion-form {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+  }
+  
+  .connexion-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .connexion-field label {
+    color: #25262a;
+  
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .connexion-input {
+    width: 100%;
+    min-height: 50px;
+  
+    padding: 12px 14px;
+  
+    border: 1px solid #d7d8de;
+    border-radius: 9px;
+  
+    outline: none;
+  
+    background: #ffffff;
+    color: #181818;
+  
+    font-size: 14px;
+  
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      background 160ms ease;
+  }
+  
+  .connexion-input::placeholder {
+    color: #999ca5;
+  }
+  
+  .connexion-input:focus {
+    border-color: #292197;
+  
+    box-shadow: 0 0 0 3px rgba(41, 33, 151, 0.12);
+  }
+  
+  /* ============================================================
+     MOT DE PASSE
+     ============================================================ */
+  
+  .connexion-password {
+    position: relative;
+  }
+  
+  .connexion-password .connexion-input {
+    padding-right: 88px;
+  }
+  
+  .connexion-show-password {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+  
+    transform: translateY(-50%);
+  
+    padding: 5px;
+  
+    border: 0;
+  
+    background: transparent;
+    color: #292197;
+  
+    font-size: 12px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  }
+  
+  /* ============================================================
+     SE SOUVENIR DE MOI
+     ============================================================ */
+  
+  .connexion-remember {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  
+    color: #62656d;
+  
+    font-size: 13px;
+    cursor: pointer;
+  }
+  
+  .connexion-remember input {
+    width: 16px;
+    height: 16px;
+  
+    accent-color: #292197;
+    cursor: pointer;
+  }
+  
+  /* ============================================================
+     MESSAGES
+     ============================================================ */
+  
+  .connexion-success {
+    margin-bottom: 23px;
+    padding: 13px 15px;
+  
+    border: 1px solid #a9dfbd;
+    border-radius: 9px;
+  
+    background: #effbf3;
+    color: #176f3b;
+  
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  
+  .connexion-error {
+    margin: 0;
+  
+    color: #c92a2a;
+  
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  
+  .connexion-input-error {
+    border-color: #d53b3b;
+    background: #fffafa;
+  }
+  
+  .connexion-server-error {
+    padding: 13px 15px;
+  
+    border: 1px solid #efb4b4;
+    border-radius: 9px;
+  
+    background: #fff1f1;
+    color: #a51e1e;
+  
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  
+  /* ============================================================
+     BOUTON PRINCIPAL
+     ============================================================ */
+  
+  .connexion-submit {
+    width: 100%;
+    min-height: 50px;
+  
+    padding: 13px 20px;
+  
+    border: 0;
+    border-radius: 9px;
+  
+    background: #292197;
+    color: #ffffff;
+  
+    font-size: 15px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease,
+      transform 160ms ease,
+      box-shadow 160ms ease;
+  }
+  
+  .connexion-submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+  
+    background: #211a82;
+  
+    box-shadow: 0 10px 23px rgba(41, 33, 151, 0.22);
+  }
+  
+  .connexion-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  
+  /* ============================================================
+     LIEN VERS L'INSCRIPTION
+     ============================================================ */
+  
+  .connexion-register {
+    margin: 27px 0 0;
+  
+    color: #6d7078;
+  
+    font-size: 13px;
+    text-align: center;
+  }
+  
+  .connexion-register button {
+    padding: 0;
+  
+    border: 0;
+  
+    background: transparent;
+    color: #292197;
+  
+    font: inherit;
+    font-weight: 800;
+  
+    cursor: pointer;
+  }
+  
+  .connexion-register button:hover {
+    text-decoration: underline;
+  }
+  
+  /* ============================================================
+     TABLETTE
+     ============================================================ */
+  
+  @media (max-width: 950px) {
+    .connexion-page {
+      grid-template-columns: 1fr;
+    }
+  
+    .connexion-left {
+      min-height: 280px;
+      padding: 55px 25px;
+    }
+  
+    .connexion-brand h1 {
+      font-size: 42px;
+    }
+  
+    .connexion-brand p {
+      margin-top: 25px;
+    }
+  
+    .connexion-right {
+      min-height: auto;
+      padding: 45px 30px 70px;
+    }
+  }
+  
+  /* ============================================================
+     MOBILE
+     ============================================================ */
+  
+  @media (max-width: 600px) {
+    .connexion-left {
+      min-height: 235px;
+      padding: 38px 20px;
+    }
+  
+    .connexion-brand h1 {
+      font-size: 34px;
+    }
+  
+    .connexion-brand p {
+      font-size: 14px;
+    }
+  
+    .connexion-right {
+      padding: 28px 20px 55px;
+    }
+  
+    .connexion-back {
+      margin-bottom: 30px;
+    }
+  
+    .connexion-header h2 {
+      font-size: 30px;
+    }
+  }

@@ -1,255 +1,1362 @@
-/* ============================================
-   DASHBOARD CUISINIER 
-   ============================================ */
+/* ============================================================
+   Fichier : DashboardCuisinier.css
+   Rôle : mise en forme du tableau de bord cuisinier
+   ============================================================ */
 
-   * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: "Segoe UI", sans-serif;
+/* ============================================================
+   VARIABLES
+   ============================================================ */
+
+   :root {
+    --dc-primary: #292197;
+    --dc-primary-dark: #1f1978;
+    --dc-primary-light: #efeffb;
+  
+    --dc-background: #f5f6fa;
+    --dc-white: #ffffff;
+  
+    --dc-text: #171821;
+    --dc-text-light: #6f7280;
+  
+    --dc-border: #e3e5ec;
+  
+    --dc-danger: #cf3030;
+    --dc-danger-light: #fff0f0;
+  
+    --dc-warning: #e18b12;
+    --dc-warning-light: #fff7e8;
+  
+    --dc-success: #168447;
+    --dc-success-light: #edf9f2;
+  
+    --dc-shadow:
+      0 7px 24px rgba(25, 27, 53, 0.07);
   }
   
-  /* ================= LAYOUT ================= */
-  .dc-layout {
-    display: flex;
-    background: #f5f7fb;
-    min-height: 100vh;
-  }
+  /* ============================================================
+     CHARGEMENT
+     ============================================================ */
   
-  /* ================= SIDEBAR ================= */
-  .dc-sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 230px;
-    height: 100vh;
-    background: linear-gradient(180deg, #0b2a5b, #143d7a);
-    padding: 22px;
+  .dc-loading {
     display: flex;
     flex-direction: column;
-    color: white;
-    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+    align-items: center;
+    justify-content: center;
+  
+    width: 100%;
+    min-height: 100vh;
+  
+    background: var(--dc-background);
+    color: var(--dc-text-light);
+  
+    font-family: Arial, Helvetica, sans-serif;
   }
   
-  .dc-logo {
-    font-size: 22px;
+  .dc-loader {
+    width: 42px;
+    height: 42px;
+  
+    margin-bottom: 17px;
+  
+    border: 4px solid #dddded;
+    border-top-color: var(--dc-primary);
+    border-radius: 50%;
+  
+    animation: dc-spin 0.8s linear infinite;
+  }
+  
+  @keyframes dc-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* ============================================================
+     STRUCTURE PRINCIPALE
+     ============================================================ */
+     .dc-layout {
+      width: 100%;
+      min-height: 100vh;
+    
+      margin: 0;
+      padding: 0;
+    
+      background: var(--dc-background);
+      color: var(--dc-text);
+    
+      font-family: Arial, Helvetica, sans-serif;
+    }
+  
+ /* ============================================================
+   BARRE LATÉRALE
+   
+   ============================================================ */
+
+.dc-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 250px;
+  height: 100vh;
+
+  padding: 28px 18px 24px;
+
+  overflow-y: auto;
+
+  background: linear-gradient(
+    180deg,
+    #241c91 0%,
+    #1d176f 100%
+  );
+
+  color: #ffffff;
+}
+
+.dc-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 0 8px 28px;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dc-sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  border-radius: 13px;
+
+  background: #ffffff;
+  color: var(--dc-primary);
+
+  font-size: 23px;
+  font-weight: 900;
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+.dc-sidebar-brand div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dc-sidebar-brand strong {
+  color: #ffffff;
+
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.dc-sidebar-brand span {
+  color: rgba(255, 255, 255, 0.68);
+
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* ============================================================
+   MENU
+   ============================================================ */
+
+.dc-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  margin-top: 28px;
+}
+
+.dc-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  width: 100%;
+  min-height: 47px;
+
+  padding: 11px 14px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: transparent;
+  color: rgba(255, 255, 255, 0.77);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.dc-menu-item span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 23px;
+
+  font-size: 20px;
+}
+
+.dc-menu-item:hover {
+  transform: translateX(3px);
+
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.dc-menu-active {
+  background: #ffffff;
+  color: var(--dc-primary);
+
+  box-shadow:
+    0 8px 20px rgba(9, 7, 52, 0.2);
+}
+
+.dc-menu-active:hover {
+  background: #ffffff;
+  color: var(--dc-primary);
+}
+
+/* ============================================================
+   DÉCONNEXION
+   ============================================================ */
+
+.dc-logout {
+  width: 100%;
+  min-height: 44px;
+
+  margin-top: 30px;
+  padding: 11px 15px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.dc-logout:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+  
+  /* ============================================================
+     CONTENU PRINCIPAL
+     ============================================================ */
+     .dc-main {
+      width: calc(100% - 250px);
+      min-width: 0;
+      min-height: 100vh;
+    
+      margin-left: 250px;
+      padding: 32px 38px 50px;
+    
+      overflow-x: hidden;
+    
+      background: var(--dc-background);
+    }
+  
+  /* ============================================================
+     EN-TÊTE
+     ============================================================ */
+  
+  .dc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  
+    margin-bottom: 28px;
+  }
+  
+  .dc-header-label {
+    margin: 0 0 7px;
+  
+    color: var(--dc-primary);
+  
+    font-size: 12px;
     font-weight: 800;
-    margin-bottom: 35px;
-    padding: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+  }
+  
+  .dc-header h1 {
+    margin: 0;
+  
+    color: var(--dc-text);
+  
+    font-size: clamp(27px, 3vw, 37px);
+    font-weight: 850;
+    line-height: 1.15;
+  }
+  
+  .dc-header-subtitle {
+    margin: 9px 0 0;
+  
+    color: var(--dc-text-light);
+  
+    font-size: 14px;
+  }
+  
+  .dc-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  
+    min-width: 190px;
+  
+    padding: 10px 14px;
+  
+    border: 1px solid var(--dc-border);
+    border-radius: 13px;
+  
+    background: var(--dc-white);
+  
+    box-shadow: var(--dc-shadow);
+  }
+  
+  .dc-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+  
+    border-radius: 50%;
+  
+    background: var(--dc-primary-light);
+    color: var(--dc-primary);
+  
+    font-size: 19px;
+    font-weight: 900;
+  }
+  
+  .dc-user div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  
+    min-width: 0;
+  }
+  
+  .dc-user strong {
+    overflow: hidden;
+  
+    color: var(--dc-text);
+  
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .dc-user span {
+    color: var(--dc-text-light);
+  
+    font-size: 11px;
+  }
+  
+  /* ============================================================
+     MESSAGE D'ERREUR
+     ============================================================ */
+  
+  .dc-error-message {
+    margin-bottom: 22px;
+    padding: 14px 17px;
+  
+    border: 1px solid #efb6b6;
+    border-radius: 10px;
+  
+    background: var(--dc-danger-light);
+    color: #9f2222;
+  
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  
+  /* ============================================================
+     ACTIONS RAPIDES
+     ============================================================ */
+  
+  .dc-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  
+    margin-bottom: 22px;
+  }
+  
+  .dc-quick-actions button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  
+    min-height: 86px;
+  
+    padding: 18px 20px;
+  
+    border: 1px solid var(--dc-border);
+    border-radius: 14px;
+  
+    background: var(--dc-white);
+    color: var(--dc-text);
+  
+    font-family: inherit;
+    text-align: left;
+  
+    cursor: pointer;
+  
+    box-shadow: var(--dc-shadow);
+  
+    transition:
+      transform 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  
+  .dc-quick-actions button:hover {
+    transform: translateY(-3px);
+  
+    border-color: #c4c1ec;
+  
+    box-shadow:
+      0 13px 30px rgba(41, 33, 151, 0.11);
+  }
+  
+  .dc-quick-actions button > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  
+    border-radius: 13px;
+  
+    background: var(--dc-primary-light);
+    color: var(--dc-primary);
+  
+    font-size: 24px;
+    font-weight: 800;
+  }
+  
+  .dc-quick-actions button div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .dc-quick-actions strong {
+    color: var(--dc-text);
+  
+    font-size: 14px;
+    font-weight: 800;
+  }
+  
+  .dc-quick-actions small {
+    color: var(--dc-text-light);
+  
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  
+  /* ============================================================
+     CARTES DE STATISTIQUES
+     ============================================================ */
+  
+  .dc-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  
+    margin-bottom: 22px;
+  }
+  
+  .dc-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  
+    min-height: 105px;
+  
+    padding: 18px;
+  
+    border: 1px solid var(--dc-border);
+    border-radius: 14px;
+  
+    background: var(--dc-white);
+  
+    box-shadow: var(--dc-shadow);
+  }
+  
+  .dc-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+  
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.08);
+  
+    background: var(--dc-primary-light);
+    color: var(--dc-primary);
+  
+    font-size: 20px;
+    font-weight: 900;
+  }
+  
+  .dc-stat-card > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  
+    min-width: 0;
+  }
+  
+  .dc-stat-card span {
+    color: var(--dc-text-light);
+  
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  
+  .dc-stat-card strong {
+    color: var(--dc-text);
+  
+    font-size: 27px;
+    font-weight: 850;
+    line-height: 1;
+  }
+  
+  .dc-stat-warning .dc-stat-icon {
+    background: var(--dc-warning-light);
+    color: var(--dc-warning);
+  }
+  
+  .dc-stat-warning strong {
+    color: #bc6d00;
+  }
+  
+  /* ============================================================
+     PANNEAUX
+     ============================================================ */
+  
+  .dc-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.85fr);
+    gap: 22px;
+  
+    margin-bottom: 22px;
+  }
+  
+  .dc-panel {
+    min-width: 0;
+  
+    padding: 23px;
+  
+    border: 1px solid var(--dc-border);
+    border-radius: 15px;
+  
+    background: var(--dc-white);
+  
+    box-shadow: var(--dc-shadow);
+  }
+  
+  .dc-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  
+    margin-bottom: 22px;
+  }
+  
+  .dc-panel-header h2 {
+    margin: 0;
+  
+    color: var(--dc-text);
+  
+    font-size: 18px;
+    font-weight: 850;
+  }
+  
+  .dc-panel-header p {
+    margin: 7px 0 0;
+  
+    color: var(--dc-text-light);
+  
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  
+  .dc-panel-header button,
+  .dc-view-more {
+    flex-shrink: 0;
+  
+    padding: 8px 12px;
+  
+    border: 1px solid #d5d3ec;
+    border-radius: 8px;
+  
+    background: #ffffff;
+    color: var(--dc-primary);
+  
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease,
+      border-color 160ms ease;
+  }
+  
+  .dc-panel-header button:hover,
+  .dc-view-more:hover {
+    border-color: var(--dc-primary);
+    background: var(--dc-primary-light);
+  }
+  
+  /* ============================================================
+     GRAPHIQUE
+     ============================================================ */
+  
+  .dc-chart-panel {
+    min-height: 395px;
+  }
+  
+  .dc-chart {
+    width: 100%;
+    height: 310px;
+  }
+  
+  .dc-chart .recharts-cartesian-axis-tick-value {
+    fill: #71747d;
+  }
+  
+  .dc-chart .recharts-cartesian-grid line {
+    stroke: #ececf2;
+  }
+  
+  .dc-chart .recharts-tooltip-wrapper {
+    outline: none;
+  }
+  
+  /* ============================================================
+     ÉTATS VIDES
+     ============================================================ */
+  
+  .dc-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-height: 180px;
+    padding: 25px;
+  
+    border: 1px dashed #d6d8e0;
+    border-radius: 11px;
+  
+    background: #fafafd;
+    color: var(--dc-text-light);
+  
+    font-size: 13px;
     text-align: center;
   }
   
-  .dc-menu {
+  .dc-empty-success {
+    flex-direction: column;
+    gap: 8px;
+  
+    border-color: #b9dec8;
+  
+    background: var(--dc-success-light);
+    color: var(--dc-success);
+  }
+  
+  .dc-empty-success strong {
+    font-size: 15px;
+  }
+  
+  .dc-empty-success span {
+    color: #4d7b61;
+  
+    font-size: 12px;
+  }
+  
+  /* ============================================================
+     ALERTES DE STOCK
+     ============================================================ */
+  
+  .dc-alert-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-width: 32px;
+    height: 32px;
+  
+    padding: 0 9px;
+  
+    border-radius: 20px;
+  
+    background: var(--dc-danger-light);
+    color: var(--dc-danger);
+  
+    font-size: 13px;
+    font-weight: 850;
+  }
+  
+  .dc-alert-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
   
-  .dc-menu p {
-    padding: 11px 12px;
+  .dc-stock-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  
+    padding: 13px 14px;
+  
+    border: 1px solid #f1d8d8;
+    border-left: 4px solid var(--dc-danger);
     border-radius: 10px;
-    cursor: pointer;
-    color: rgba(255, 255, 255, 0.8);
-    transition: 0.25s ease;
-    font-size: 14px;
+  
+    background: #fffafa;
   }
   
-  .dc-menu p:hover {
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
-    transform: translateX(4px);
+  .dc-stock-alert > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  
+    min-width: 0;
   }
   
-  .dc-menu .active {
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
-    font-weight: 600;
+  .dc-stock-alert strong {
+    overflow: hidden;
+  
+    color: var(--dc-text);
+  
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   
-  .dc-logout {
-    margin-top: auto;
-    background: #ef4444;
-    border: none;
-    padding: 12px;
-    color: white;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: 0.2s;
+  .dc-stock-alert span {
+    color: var(--dc-text-light);
+  
+    font-size: 11px;
   }
   
-  .dc-logout:hover {
-    background: #dc2626;
+  .dc-stock-values {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  
+    flex-shrink: 0;
   }
   
-  /* ================= CONTENT ================= */
-  .dc-container {
-    margin-left: 230px;
-    padding: 28px;
+  .dc-stock-values strong {
+    color: var(--dc-danger);
+  
+    font-size: 18px;
+  }
+  
+  .dc-stock-values span {
+    font-size: 10px;
+  }
+  
+  .dc-view-more {
+    width: 100%;
+    margin-top: 5px;
+  }
+  
+  /* ============================================================
+     COMMANDES RÉCENTES
+     ============================================================ */
+  
+  .dc-orders-panel {
     width: 100%;
   }
   
-  /* ================= HEADER ================= */
-  .dc-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: white;
-    padding: 18px 22px;
-    border-radius: 16px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
-    margin-bottom: 25px;
-  }
+  .dc-table-wrapper {
+    width: 100%;
   
-  .dc-header h2 {
-    font-size: 18px;
-    font-weight: 700;
-    color: #0b2a5b;
-  }
+    overflow-x: auto;
   
-  .dc-header > div {
-    font-size: 14px;
-    color: #555;
-    font-weight: 600;
-  }
-  
-  /* ================= STATS ================= */
-  .dc-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 25px;
-  }
-  
-  .dc-card {
-    background: white;
-    border-radius: 16px;
-    padding: 18px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
-    transition: 0.2s;
-  }
-  
-  .dc-card:hover {
-    transform: translateY(-3px);
-  }
-  
-  .dc-card h3 {
-    font-size: 26px;
-    font-weight: 800;
-    color: #111827;
-  }
-  
-  .dc-card p {
-    font-size: 13px;
-    color: #6b7280;
-  }
-  
-  .dc-card.alert h3 {
-    color: #dc2626;
-  }
-  
-  /* ICON STYLE */
-  .dc-card::before {
-    content: "📦";
-    font-size: 22px;
-    background: #e0ecff;
-    padding: 10px;
-    border-radius: 12px;
-  }
-  
-  .dc-card.alert::before {
-    content: "⚠️";
-    background: #ffe4e4;
-  }
-  
-  /* ================= SECTIONS ================= */
-  .dc-section {
-    background: white;
-    padding: 20px;
-    border-radius: 16px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
-  }
-  
-  .dc-section h3 {
-    font-size: 15px;
-    margin-bottom: 12px;
-    color: #0b2a5b;
-  }
-  
-  /* ================= ALERTS ================= */
-  .dc-alert {
-    background: #ffe5e5;
-    color: #b91c1c;
-    padding: 10px 12px;
+    border: 1px solid var(--dc-border);
     border-radius: 10px;
-    margin-bottom: 8px;
-    font-weight: 600;
   }
   
-  /* ================= TABLE ================= */
   .dc-table {
     width: 100%;
+    min-width: 620px;
+  
     border-collapse: collapse;
+  
+    background: #ffffff;
+  }
+  
+  .dc-table th,
+  .dc-table td {
+    padding: 14px 16px;
+  
+    border-bottom: 1px solid var(--dc-border);
+  
+    text-align: left;
   }
   
   .dc-table th {
-    text-align: left;
-    padding: 12px;
-    font-size: 12px;
-    color: #6b7280;
-    border-bottom: 1px solid #e5e7eb;
+    background: #f8f8fb;
+    color: #686b75;
+  
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.55px;
   }
   
   .dc-table td {
-    padding: 12px;
-    border-bottom: 1px solid #f1f5f9;
-    font-size: 14px;
+    color: #383a43;
+  
+    font-size: 13px;
+  }
+  
+  .dc-table tbody tr:last-child td {
+    border-bottom: 0;
   }
   
   .dc-table tbody tr:hover {
-    background: #f8fafc;
+    background: #fafaff;
   }
   
-  /* ================= BUTTONS ================= */
-  .dc-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
+  .dc-status {
+    display: inline-flex;
+    align-items: center;
+  
+    padding: 6px 10px;
+  
+    border-radius: 20px;
+  
+    background: var(--dc-primary-light);
+    color: var(--dc-primary);
+  
+    font-size: 11px;
+    font-weight: 750;
   }
   
-  .dc-actions button,
-  .dc-header button {
-    background: #2563eb;
-    color: white;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: 0.2s;
-  }
+  /* ============================================================
+     ORDINATEURS PLUS PETITS
+     ============================================================ */
   
-  .dc-actions button:hover,
-  .dc-header button:hover {
-    background: #1e40af;
-    transform: translateY(-2px);
-  }
-  
-  /* ================= RESPONSIVE ================= */
-  @media (max-width: 900px) {
+  @media (max-width: 1200px) {
     .dc-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .dc-dashboard-grid {
       grid-template-columns: 1fr;
     }
+  }
   
-    .dc-header {
-      flex-direction: column;
+  /* ============================================================
+     TABLETTE
+     ============================================================ */
+  
+    
+      .dc-main {
+        width: calc(100% - 88px);
+        margin-left: 88px;
+        padding: 28px 24px 45px;
+      }
+    
+      
+    
+      .dc-menu-item span {
+        width: auto;
+        font-size: 22px;
+      }
+    
+      
+    
+      .dc-logout::before {
+        content: "↪";
+        font-size: 21px;
+      }
+    
+  
+  /* ============================================================
+     MOBILE
+     ============================================================ */
+  
+     @media (max-width: 700px) {
+      .dc-main {
+        width: 100%;
+        margin-left: 0;
+        padding: 24px 17px 40px;
+      }
+    
+      .dc-header {
+        align-items: flex-start;
+      }
+    
+      .dc-user {
+        min-width: auto;
+        padding: 8px;
+      }
+    
+      .dc-user div:last-child {
+        display: none;
+      }
+    
+      .dc-quick-actions,
+      .dc-stats {
+        grid-template-columns: 1fr;
+      }
+    
+      .dc-panel {
+        padding: 18px;
+      }
+    
+      .dc-panel-header {
+        flex-direction: column;
+        gap: 13px;
+      }
+    
+      .dc-panel-header button {
+        width: 100%;
+      }
+    
+      .dc-chart {
+        height: 280px;
+      }
+    }
+  /* ============================================================
+     TRÈS PETITS ÉCRANS
+     ============================================================ */
+  
+  @media (max-width: 420px) {
+    .dc-header h1 {
+      font-size: 25px;
+    }
+  
+    .dc-user {
+      display: none;
+    }
+  
+    .dc-stat-card {
+      min-height: 90px;
+    }
+  
+    .dc-stock-alert {
       align-items: flex-start;
-      gap: 10px;
+    }
+  
+    .dc-chart {
+      height: 250px;
     }
   }
+
+  /* ============================================================
+   CORRECTION SIDEBAR DASHBOARD
+   Design identique à la page Inventaire
+   À COLLER TOUT À LA FIN DU FICHIER
+   ============================================================ */
+
+.dc-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 250px;
+  height: 100vh;
+
+  padding: 28px 18px 24px;
+
+  overflow-y: auto;
+
+  background: linear-gradient(
+    180deg,
+    #241c91 0%,
+    #1d176f 100%
+  ) !important;
+
+  color: #ffffff;
+
+  box-sizing: border-box;
+}
+
+/* Logo et nom Cedars */
+
+.dc-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 0 8px 28px;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dc-sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  border-radius: 13px;
+
+  background: #ffffff;
+  color: #292197;
+
+  font-size: 23px;
+  font-weight: 900;
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+.dc-sidebar-brand > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dc-sidebar-brand strong {
+  color: #ffffff;
+
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.dc-sidebar-brand span {
+  color: rgba(255, 255, 255, 0.68);
+
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Menu */
+
+.dc-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  margin-top: 28px;
+}
+
+.dc-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  width: 100%;
+  min-height: 47px;
+
+  padding: 11px 14px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.77) !important;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.dc-menu-item > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 23px;
+  flex-shrink: 0;
+
+  color: inherit;
+
+  font-size: 20px;
+}
+
+.dc-menu-item:hover {
+  transform: translateX(3px);
+
+  background:
+    rgba(255, 255, 255, 0.1) !important;
+
+  color: #ffffff !important;
+}
+
+/* Page active */
+
+.dc-menu-item.dc-menu-active {
+  background: #ffffff !important;
+  color: #292197 !important;
+
+  box-shadow:
+    0 8px 20px rgba(9, 7, 52, 0.2);
+}
+
+.dc-menu-item.dc-menu-active:hover {
+  transform: none;
+
+  background: #ffffff !important;
+  color: #292197 !important;
+}
+
+/* Déconnexion */
+
+.dc-logout {
+  width: 100%;
+  min-height: 44px;
+
+  margin-top: 30px;
+  padding: 11px 15px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.25) !important;
+
+  border-radius: 10px;
+
+  background:
+    rgba(255, 255, 255, 0.07) !important;
+
+  color: #ffffff !important;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow: none !important;
+}
+
+.dc-logout:hover {
+  border-color:
+    rgba(255, 255, 255, 0.4) !important;
+
+  background:
+    rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Contenu à droite de la sidebar */
+
+.dc-main {
+  width: calc(100% - 250px);
+  min-width: 0;
+  min-height: 100vh;
+
+  margin-left: 250px;
+  padding: 32px 38px 50px;
+
+  overflow-x: hidden;
+
+  background: #f5f6fa;
+}
+
+/* ============================================================
+   TABLETTE
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .dc-sidebar {
+    width: 88px;
+
+    padding: 22px 12px;
+  }
+
+  .dc-main {
+    width: calc(100% - 88px);
+
+    margin-left: 88px;
+    padding: 28px 24px 45px;
+  }
+
+  .dc-sidebar-brand {
+    justify-content: center;
+
+    padding: 0 0 25px;
+  }
+
+  .dc-sidebar-brand > div:last-child {
+    display: none;
+  }
+
+  .dc-menu-item {
+    justify-content: center;
+
+    padding: 11px;
+
+    font-size: 0;
+  }
+
+  .dc-menu-item > span {
+    width: auto;
+
+    font-size: 22px;
+  }
+
+  .dc-logout {
+    padding: 11px 4px;
+
+    font-size: 0;
+  }
+
+  .dc-logout::before {
+    content: "↪";
+
+    font-size: 21px;
+  }
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 700px) {
+  .dc-layout {
+    display: block;
+  }
+
+  .dc-sidebar {
+    position: relative;
+
+    width: 100%;
+    height: auto;
+
+    padding: 15px 17px;
+
+    overflow: visible;
+  }
+
+  .dc-sidebar > div {
+    width: 100%;
+  }
+
+  .dc-sidebar-brand {
+    justify-content: flex-start;
+
+    padding: 0 0 14px;
+  }
+
+  .dc-sidebar-brand > div:last-child {
+    display: flex;
+  }
+
+  .dc-menu {
+    flex-direction: row;
+
+    width: 100%;
+    margin-top: 14px;
+
+    overflow-x: auto;
+  }
+
+  .dc-menu-item {
+    justify-content: center;
+
+    width: auto;
+    min-width: 48px;
+    flex-shrink: 0;
+
+    padding: 10px 13px;
+
+    font-size: 0;
+  }
+
+  .dc-menu-item > span {
+    width: auto;
+
+    font-size: 20px;
+  }
+
+  .dc-logout {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+
+    width: auto;
+    min-height: 39px;
+
+    margin: 0;
+    padding: 8px 12px;
+
+    font-size: 12px;
+  }
+
+  .dc-logout::before {
+    content: none;
+  }
+
+  .dc-main {
+    width: 100%;
+
+    margin-left: 0;
+    padding: 24px 17px 40px;
+  }
+}

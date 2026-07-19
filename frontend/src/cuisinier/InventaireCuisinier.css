@@ -1,0 +1,1105 @@
+/* ============================================================
+   Fichier : InventaireCuisinier.css
+   ============================================================ */
+
+   :root {
+    --inv-primary: #292197;
+    --inv-primary-dark: #211a7d;
+    --inv-primary-light: #efeffb;
+  
+    --inv-background: #f5f6fa;
+    --inv-white: #ffffff;
+  
+    --inv-text: #171821;
+    --inv-text-light: #6d707c;
+  
+    --inv-border: #e1e3ea;
+  
+    --inv-success: #168447;
+    --inv-success-light: #edf9f2;
+  
+    --inv-warning: #d7810d;
+    --inv-warning-light: #fff6e7;
+  
+    --inv-danger: #cf3030;
+    --inv-danger-light: #fff0f0;
+  
+    --inv-shadow:
+      0 8px 25px rgba(27, 29, 57, 0.07);
+  }
+  
+  /* ============================================================
+     CHARGEMENT
+     ============================================================ */
+  
+  .inv-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    width: 100%;
+    min-height: 100vh;
+  
+    background: var(--inv-background);
+    color: var(--inv-text-light);
+  
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  .inv-loader {
+    width: 43px;
+    height: 43px;
+  
+    margin-bottom: 17px;
+  
+    border: 4px solid #dddded;
+    border-top-color: var(--inv-primary);
+    border-radius: 50%;
+  
+    animation: inv-spin 0.8s linear infinite;
+  }
+  
+  @keyframes inv-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* ============================================================
+     STRUCTURE
+     ============================================================ */
+  
+  .inv-layout {
+    width: 100%;
+    min-height: 100vh;
+  
+    margin: 0;
+    padding: 0;
+  
+    background: var(--inv-background);
+    color: var(--inv-text);
+  
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  /* ============================================================
+     SIDEBAR
+     ============================================================ */
+  
+  .inv-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+  
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  
+    width: 250px;
+    height: 100vh;
+  
+    padding: 28px 18px 24px;
+  
+    overflow-y: auto;
+  
+    background: linear-gradient(
+      180deg,
+      #241c91 0%,
+      #1d176f 100%
+    );
+  
+    color: #ffffff;
+  }
+  
+  .inv-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  
+    padding: 0 8px 28px;
+  
+    border-bottom:
+      1px solid rgba(255, 255, 255, 0.14);
+  }
+  
+  .inv-sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+  
+    border-radius: 13px;
+  
+    background: #ffffff;
+    color: var(--inv-primary);
+  
+    font-size: 23px;
+    font-weight: 900;
+  
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.16);
+  }
+  
+  .inv-sidebar-brand div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .inv-sidebar-brand strong {
+    color: #ffffff;
+  
+    font-size: 19px;
+    font-weight: 800;
+  }
+  
+  .inv-sidebar-brand span {
+    color: rgba(255, 255, 255, 0.68);
+  
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  
+  /* ============================================================
+     MENU
+     ============================================================ */
+  
+  .inv-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  
+    margin-top: 28px;
+  }
+  
+  .inv-menu button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  
+    width: 100%;
+    min-height: 47px;
+  
+    padding: 11px 14px;
+  
+    border: 0;
+    border-radius: 10px;
+  
+    background: transparent;
+    color: rgba(255, 255, 255, 0.77);
+  
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+  
+  .inv-menu button span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 23px;
+  
+    font-size: 20px;
+  }
+  
+  .inv-menu button:hover {
+    transform: translateX(3px);
+  
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+  
+  .inv-menu .inv-menu-active {
+    background: #ffffff;
+    color: var(--inv-primary);
+  
+    box-shadow:
+      0 8px 20px rgba(9, 7, 52, 0.2);
+  }
+  
+  .inv-menu .inv-menu-active:hover {
+    background: #ffffff;
+    color: var(--inv-primary);
+  }
+  
+  /* ============================================================
+     DÉCONNEXION
+     ============================================================ */
+  
+  .inv-logout {
+    width: 100%;
+    min-height: 44px;
+  
+    margin-top: 30px;
+    padding: 11px 15px;
+  
+    border:
+      1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+  
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+  
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  }
+  
+  .inv-logout:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  
+  /* ============================================================
+     CONTENU
+     ============================================================ */
+  
+  .inv-main {
+    width: calc(100% - 250px);
+    min-height: 100vh;
+  
+    margin-left: 250px;
+    padding: 32px 38px 55px;
+  
+    overflow-x: hidden;
+  }
+  
+  /* ============================================================
+     EN-TÊTE
+     ============================================================ */
+  
+  .inv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  
+    margin-bottom: 25px;
+  }
+  
+  .inv-header-label {
+    margin: 0 0 7px;
+  
+    color: var(--inv-primary);
+  
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+  }
+  
+  .inv-header h1 {
+    margin: 0;
+  
+    color: var(--inv-text);
+  
+    font-size: clamp(27px, 3vw, 37px);
+    font-weight: 850;
+  }
+  
+  .inv-header-description {
+    margin: 9px 0 0;
+  
+    color: var(--inv-text-light);
+  
+    font-size: 14px;
+  }
+  
+  .inv-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  
+    min-width: 190px;
+  
+    padding: 10px 14px;
+  
+    border: 1px solid var(--inv-border);
+    border-radius: 13px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--inv-shadow);
+  }
+  
+  .inv-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 43px;
+    height: 43px;
+  
+    border-radius: 50%;
+  
+    background: var(--inv-primary-light);
+    color: var(--inv-primary);
+  
+    font-size: 19px;
+    font-weight: 900;
+  }
+  
+  .inv-user div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .inv-user strong {
+    font-size: 13px;
+  }
+  
+  .inv-user span {
+    color: var(--inv-text-light);
+    font-size: 11px;
+  }
+  
+  /* ============================================================
+     INFORMATION
+     ============================================================ */
+  
+  .inv-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+  
+    margin-bottom: 21px;
+    padding: 17px 19px;
+  
+    border: 1px solid #d9d7f0;
+    border-radius: 12px;
+  
+    background: #f8f7ff;
+  }
+  
+  .inv-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  
+    border-radius: 50%;
+  
+    background: var(--inv-primary);
+    color: #ffffff;
+  
+    font-weight: 900;
+  }
+  
+  .inv-information strong {
+    color: var(--inv-text);
+    font-size: 14px;
+  }
+  
+  .inv-information p {
+    margin: 6px 0 0;
+  
+    color: var(--inv-text-light);
+  
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  
+  /* ============================================================
+     MESSAGES
+     ============================================================ */
+  
+  .inv-message {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  
+    margin-bottom: 20px;
+    padding: 13px 16px;
+  
+    border-radius: 10px;
+  
+    font-size: 13px;
+  }
+  
+  .inv-message-error {
+    border: 1px solid #edb7b7;
+  
+    background: var(--inv-danger-light);
+    color: #9d2424;
+  }
+  
+  .inv-message-success {
+    border: 1px solid #b4dfc5;
+  
+    background: var(--inv-success-light);
+    color: #176f3b;
+  }
+  
+  .inv-message button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+  
+    font-size: 21px;
+    cursor: pointer;
+  }
+  
+  /* ============================================================
+     STATISTIQUES
+     ============================================================ */
+  
+  .inv-statistics {
+    display: grid;
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  
+    margin-bottom: 22px;
+  }
+  
+  .inv-statistics article {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  
+    min-height: 100px;
+    padding: 18px;
+  
+    border: 1px solid var(--inv-border);
+    border-radius: 14px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--inv-shadow);
+  }
+  
+  .inv-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  
+    border-radius: 12px;
+  
+    background: var(--inv-primary-light);
+    color: var(--inv-primary);
+  
+    font-size: 20px;
+    font-weight: 900;
+  }
+  
+  .inv-statistics article > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  
+  .inv-statistics span {
+    color: var(--inv-text-light);
+    font-size: 12px;
+  }
+  
+  .inv-statistics strong {
+    color: var(--inv-text);
+  
+    font-size: 27px;
+    font-weight: 850;
+  }
+  
+  .inv-stat-success .inv-stat-icon {
+    background: var(--inv-success-light);
+    color: var(--inv-success);
+  }
+  
+  .inv-stat-warning .inv-stat-icon {
+    background: var(--inv-warning-light);
+    color: var(--inv-warning);
+  }
+  
+  .inv-stat-danger .inv-stat-icon {
+    background: var(--inv-danger-light);
+    color: var(--inv-danger);
+  }
+  
+  /* ============================================================
+     FILTRES
+     ============================================================ */
+  
+  .inv-filter-panel,
+  .inv-table-panel {
+    margin-bottom: 22px;
+    padding: 23px;
+  
+    border: 1px solid var(--inv-border);
+    border-radius: 15px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--inv-shadow);
+  }
+  
+  .inv-filter-heading,
+  .inv-table-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  
+    margin-bottom: 21px;
+  }
+  
+  .inv-filter-heading h2,
+  .inv-table-header h2 {
+    margin: 0;
+  
+    color: var(--inv-text);
+  
+    font-size: 18px;
+    font-weight: 850;
+  }
+  
+  .inv-filter-heading p,
+  .inv-table-header p {
+    margin: 7px 0 0;
+  
+    color: var(--inv-text-light);
+  
+    font-size: 12px;
+  }
+  
+  .inv-filter-heading > button {
+    padding: 8px 13px;
+  
+    border: 1px solid #d4d2eb;
+    border-radius: 8px;
+  
+    background: #ffffff;
+    color: var(--inv-primary);
+  
+    font-size: 12px;
+    font-weight: 750;
+  
+    cursor: pointer;
+  }
+  
+  .inv-filter-heading > button:hover {
+    background: var(--inv-primary-light);
+  }
+  
+  .inv-filters {
+    display: grid;
+    grid-template-columns:
+      repeat(3, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  
+  .inv-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .inv-filter-field label {
+    color: #31323a;
+  
+    font-size: 12px;
+    font-weight: 750;
+  }
+  
+  .inv-filter-field input,
+  .inv-filter-field select {
+    width: 100%;
+    min-height: 45px;
+  
+    padding: 10px 13px;
+  
+    border: 1px solid #d9dbe2;
+    border-radius: 9px;
+  
+    outline: none;
+  
+    background: #ffffff;
+    color: #24252d;
+  
+    font-size: 13px;
+  }
+  
+  .inv-filter-field input:focus,
+  .inv-filter-field select:focus {
+    border-color: var(--inv-primary);
+  
+    box-shadow:
+      0 0 0 3px rgba(41, 33, 151, 0.11);
+  }
+  
+  /* ============================================================
+     BADGE DE MODIFICATIONS
+     ============================================================ */
+  
+  .inv-change-badge {
+    padding: 7px 11px;
+  
+    border-radius: 20px;
+  
+    background: var(--inv-warning-light);
+    color: var(--inv-warning);
+  
+    font-size: 11px;
+    font-weight: 800;
+  }
+  
+  /* ============================================================
+     TABLEAU
+     ============================================================ */
+  
+  .inv-table-wrapper {
+    width: 100%;
+  
+    overflow-x: auto;
+  
+    border: 1px solid var(--inv-border);
+    border-radius: 11px;
+  }
+  
+  .inv-table {
+    width: 100%;
+    min-width: 850px;
+  
+    border-collapse: collapse;
+  }
+  
+  .inv-table th,
+  .inv-table td {
+    padding: 14px 16px;
+  
+    border-bottom:
+      1px solid var(--inv-border);
+  
+    text-align: left;
+    vertical-align: middle;
+  }
+  
+  .inv-table th {
+    background: #f8f8fb;
+    color: #686b75;
+  
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .inv-table td {
+    color: #383a43;
+    font-size: 13px;
+  }
+  
+  .inv-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  
+  .inv-table tbody tr:hover {
+    background: #fafaff;
+  }
+  
+  .inv-article-name {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .inv-article-name strong {
+    color: var(--inv-text);
+    font-size: 13px;
+  }
+  
+  .inv-article-name span {
+    color: var(--inv-text-light);
+    font-size: 10px;
+  }
+  
+  .inv-category-badge {
+    display: inline-flex;
+  
+    padding: 6px 9px;
+  
+    border-radius: 20px;
+  
+    background: var(--inv-primary-light);
+    color: var(--inv-primary);
+  
+    font-size: 10px;
+    font-weight: 750;
+  }
+  
+  /* ============================================================
+     CONTRÔLE DE QUANTITÉ
+     ============================================================ */
+  
+  .inv-quantity-control {
+    display: grid;
+    grid-template-columns: 36px 75px 36px;
+  
+    width: max-content;
+    min-height: 40px;
+  
+    overflow: hidden;
+  
+    border: 1px solid #d6d8df;
+    border-radius: 8px;
+  }
+  
+  .inv-quantity-control button {
+    border: 0;
+  
+    background: #f4f4f8;
+    color: var(--inv-primary);
+  
+    font-size: 17px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  }
+  
+  .inv-quantity-control button:hover:not(:disabled) {
+    background: var(--inv-primary-light);
+  }
+  
+  .inv-quantity-control button:disabled {
+    color: #b8bac1;
+    cursor: not-allowed;
+  }
+  
+  .inv-quantity-control input {
+    width: 100%;
+  
+    border: 0;
+    border-right: 1px solid #e0e1e6;
+    border-left: 1px solid #e0e1e6;
+  
+    outline: none;
+  
+    background: #ffffff;
+    color: var(--inv-text);
+  
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+  
+    appearance: textfield;
+  }
+  
+  .inv-quantity-control input::-webkit-inner-spin-button,
+  .inv-quantity-control input::-webkit-outer-spin-button {
+    appearance: none;
+  }
+  
+  .inv-threshold {
+    color: var(--inv-text-light);
+    font-weight: 750;
+  }
+  
+  /* ============================================================
+     STATUTS
+     ============================================================ */
+  
+  .inv-status {
+    display: inline-flex;
+  
+    padding: 7px 10px;
+  
+    border-radius: 20px;
+  
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  
+  .inv-status-suffisant {
+    background: var(--inv-success-light);
+    color: var(--inv-success);
+  }
+  
+  .inv-status-faible {
+    background: var(--inv-warning-light);
+    color: var(--inv-warning);
+  }
+  
+  .inv-status-rupture {
+    background: var(--inv-danger-light);
+    color: var(--inv-danger);
+  }
+  
+  /* ============================================================
+     ACTIONS
+     ============================================================ */
+  
+  .inv-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 13px;
+  
+    margin-top: 22px;
+    padding-top: 20px;
+  
+    border-top: 1px solid var(--inv-border);
+  }
+  
+  .inv-actions button {
+    min-height: 45px;
+  
+    padding: 11px 17px;
+  
+    border-radius: 9px;
+  
+    font-size: 13px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  }
+  
+  .inv-reset-button {
+    border: 1px solid #d8d9df;
+  
+    background: #ffffff;
+    color: #555862;
+  }
+  
+  .inv-save-button {
+    border: 0;
+  
+    background: var(--inv-primary);
+    color: #ffffff;
+  
+    box-shadow:
+      0 8px 20px rgba(41, 33, 151, 0.2);
+  }
+  
+  .inv-save-button:hover:not(:disabled) {
+    background: var(--inv-primary-dark);
+  }
+  
+  .inv-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  /* ============================================================
+     ÉTAT VIDE
+     ============================================================ */
+  
+  .inv-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+  
+    min-height: 220px;
+    padding: 30px;
+  
+    border: 1px dashed #d5d7df;
+    border-radius: 11px;
+  
+    background: #fafafd;
+  
+    text-align: center;
+  }
+  
+  .inv-empty strong {
+    color: var(--inv-text);
+  }
+  
+  .inv-empty p {
+    margin: 0;
+  
+    color: var(--inv-text-light);
+    font-size: 12px;
+  }
+  
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  
+  @media (max-width: 1100px) {
+    .inv-statistics {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .inv-sidebar {
+      width: 88px;
+      padding: 22px 12px;
+    }
+  
+    .inv-main {
+      width: calc(100% - 88px);
+  
+      margin-left: 88px;
+      padding: 28px 24px 45px;
+    }
+  
+    .inv-sidebar-brand {
+      justify-content: center;
+      padding: 0 0 25px;
+    }
+  
+    .inv-sidebar-brand div:last-child {
+      display: none;
+    }
+  
+    .inv-menu button {
+      justify-content: center;
+  
+      padding: 11px;
+  
+      font-size: 0;
+    }
+  
+    .inv-menu button span {
+      width: auto;
+      font-size: 22px;
+    }
+  
+    .inv-logout {
+      padding: 11px 4px;
+      font-size: 0;
+    }
+  
+    .inv-logout::before {
+      content: "↪";
+      font-size: 21px;
+    }
+  
+    .inv-filters {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 700px) {
+    .inv-sidebar {
+      position: relative;
+  
+      width: 100%;
+      height: auto;
+  
+      padding: 15px 17px;
+    }
+  
+    .inv-sidebar > div {
+      width: 100%;
+    }
+  
+    .inv-sidebar-brand {
+      justify-content: flex-start;
+  
+      padding: 0 0 14px;
+    }
+  
+    .inv-sidebar-brand div:last-child {
+      display: flex;
+    }
+  
+    .inv-menu {
+      flex-direction: row;
+  
+      width: 100%;
+  
+      overflow-x: auto;
+    }
+  
+    .inv-menu button {
+      width: auto;
+      min-width: 48px;
+      flex-shrink: 0;
+  
+      font-size: 0;
+    }
+  
+    .inv-logout {
+      position: absolute;
+      top: 17px;
+      right: 17px;
+  
+      width: auto;
+      min-height: 39px;
+  
+      margin: 0;
+      padding: 8px 12px;
+  
+      font-size: 12px;
+    }
+  
+    .inv-logout::before {
+      content: none;
+    }
+  
+    .inv-main {
+      width: 100%;
+  
+      margin-left: 0;
+      padding: 24px 17px 40px;
+    }
+  
+    .inv-user {
+      min-width: auto;
+    }
+  
+    .inv-user div:last-child {
+      display: none;
+    }
+  
+    .inv-filter-heading,
+    .inv-table-header {
+      flex-direction: column;
+    }
+  
+    .inv-actions {
+      flex-direction: column-reverse;
+    }
+  
+    .inv-actions button {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 450px) {
+    .inv-statistics {
+      grid-template-columns: 1fr;
+    }
+  
+    .inv-header h1 {
+      font-size: 27px;
+    }
+  
+    .inv-user {
+      display: none;
+    }
+  
+    .inv-filter-panel,
+    .inv-table-panel {
+      padding: 17px;
+    }
+  }
+  

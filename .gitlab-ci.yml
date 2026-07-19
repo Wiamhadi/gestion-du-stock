@@ -1,0 +1,62 @@
+# ============================================================
+# Fichier : .gitlab-ci.yml
+# Rôle : lancer automatiquement les tests du backend
+# ============================================================
+
+stages:
+  - test
+
+variables:
+  NODE_ENV: "test"
+
+  # Configuration nécessaire au chargement du backend
+  PORT: "5000"
+
+  DB_HOST: "localhost"
+  DB_PORT: "3306"
+  DB_USER: "root"
+  DB_PASSWORD: ""
+  DB_NAME: "gestion_stock"
+
+  # Valeurs uniquement utilisées dans l'environnement de test
+  JWT_ACCESS_SECRET: "gitlab-test-access-secret-2026"
+  JWT_REFRESH_SECRET: "gitlab-test-refresh-secret-2026"
+
+  ADMIN_REGISTRATION_CODE: "ADMIN_TEST_2026"
+
+  RESTAURANT_CODE_1: "PARIS_TEST_2026"
+  RESTAURANT_CODE_2: "MONTREUIL_TEST_2026"
+  RESTAURANT_CODE_3: "COURBEVOIE_TEST_2026"
+
+# ============================================================
+# TESTS DU BACKEND
+# ============================================================
+
+backend_tests:
+  stage: test
+
+  image: node:20-alpine
+
+  cache:
+    key:
+      files:
+        - backend/package-lock.json
+
+    paths:
+      - backend/node_modules/
+
+  before_script:
+    - cd backend
+    - npm ci
+
+  script:
+    - npm test
+
+  artifacts:
+    when: always
+    expire_in: 7 days
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+    - if: '$CI_MERGE_REQUEST_ID'
+    

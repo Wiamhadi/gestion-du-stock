@@ -1,63 +1,171 @@
+// ============================================================
+// Fichier : backend/routes/auth.js
+// Rôle : déclarer les routes d'authentification
+// ============================================================
+
+// Framework Express
 const express = require("express");
+
+// Limite les requêtes envoyées aux routes sensibles
+const { rateLimit } = require("express-rate-limit");
+
+// Contrôleur contenant toute la logique d'authentification
+const authController = require("../controllers/authController");
+
+// Middleware de vérification de l'access token
+const {
+  authenticateToken,
+} = require("../middleware/auth");
+
+// Création du routeur
 const router = express.Router();
-const db = require("../db");
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
 
+// ============================================================
+// GESTION DES ERREURS ASYNCHRONES
+// ============================================================
+
+/**
+ * Transmet automatiquement les erreurs des contrôleurs
+ * vers middleware/errorHandler.js.
+ */
+const asyncHandler = (controller) => {
+  return (req, res, next) => {
+    Promise.resolve(
+      controller(req, res, next)
+    ).catch(next);
+  };
+};
+
+// ============================================================
+// LIMITATION DES REQUÊTES D'AUTHENTIFICATION
+// ============================================================
+
+// Protection générale pour les routes d'authentification
+const authLimiter = rateLimit({
+  // Période de 15 minutes
+  windowMs: 15 * 60 * 1000,
+
+  // Maximum de 30 requêtes par adresse IP
+  limit: 30,
+
+  standardHeaders: true,
+  legacyHeaders: false,
+
+  handler: (req, res) => {
+    return res.status(429).json({
+      success: false,
+      code: "AUTH_RATE_LIMIT_EXCEEDED",
+      message:
+        "Trop de requêtes d'authentification. Veuillez réessayer plus tard.",
+      requestId: req.requestId,
+    });
+  },
+});
+
+// Protection plus stricte pour la connexion
+const loginLimiter = rateLimit({
+  // Période de 15 minutes
+  windowMs: 15 * 60 * 1000,
+
+  // Maximum de 15 appels à la connexion
+  limit: 15,
+
+  standardHeaders: true,
+  legacyHeaders: false,
+
+  handler: (req, res) => {
+    return res.status(429).json({
+      success: false,
+      code: "LOGIN_RATE_LIMIT_EXCEEDED",
+      message:
+        "Trop de tentatives de connexion. Veuillez réessayer plus tard.",
+      requestId: req.requestId,
+    });
+  },
+});
+
+// ============================================================
 // INSCRIPTION
-router.post("/inscription", async (req, res) => {
-  const { nom, email, password, role } = req.body;
-  try {
-    // Vérifier si email existe déjà
-    const [existing] = await db.query(
-      "SELECT id FROM utilisateurs WHERE email = ?", [email]
-    );
-    if (existing.length > 0) {
-      return res.status(400).json({ message: "Email déjà utilisé." });
-    }
+// ============================================================
 
-    // Hasher le mot de passe
-    const hash = await bcrypt.hash(password, 10);
+// POST /api/auth/inscription
+router.post(
+  "/inscription",
+  authLimiter,
+  asyncHandler(authController.register)
+);
 
-    await db.query(
-      "INSERT INTO utilisateurs (nom, email, mot_de_passe, role) VALUES (?, ?, ?, ?)",
-      [nom, email, hash, role]
-    );
-
-    res.status(201).json({ message: "Compte créé avec succès." });
-  } catch (err) {
-    res.status(500).json({ message: "Erreur serveur.", error: err.message });
-  }
-});
-
+// ============================================================
 // CONNEXION
-router.post("/connexion", async (req, res) => {
-  const { email, password, role } = req.body;
-  try {
-    const [rows] = await db.query(
-      "SELECT * FROM utilisateurs WHERE email = ? AND role = ?", [email, role]
-    );
-    if (rows.length === 0) {
-      return res.status(401).json({ message: "Email, rôle ou mot de passe incorrect." });
-    }
+// ============================================================
 
-    const user = rows[0];
-    const valid = await bcrypt.compare(password, user.mot_de_passe);
-    if (!valid) {
-      return res.status(401).json({ message: "Email, rôle ou mot de passe incorrect." });
-    }
+// POST /api/auth/connexion
+router.post(
+  "/connexion",
+  loginLimiter,
+  asyncHandler(authController.login)
+);
 
-    // Créer un token JWT
-    const token = jwt.sign(
-      { id: user.id, role: user.role, nom: user.nom },
-      process.env.JWT_SECRET,
-      { expiresIn: "8h" }
-    );
+// ============================================================
+// RENOUVELLEMENT DE SESSION
+// ============================================================
 
-    res.json({ token, user: { id: user.id, nom: user.nom, role: user.role } });
-  } catch (err) {
-    res.status(500).json({ message: "Erreur serveur.", error: err.message });
-  }
-});
+// POST /api/auth/refresh
+router.post(
+  "/refresh",
+  authLimiter,
+  asyncHandler(authController.refresh)
+);
+
+// ============================================================
+// DÉCONNEXION
+// ============================================================
+
+// POST /api/auth/deconnexion
+router.post(
+  "/deconnexion",
+  asyncHandler(authController.logout)
+);
+
+// Route alternative
+// POST /api/auth/logout
+router.post(
+  "/logout",
+  asyncHandler(authController.logout)
+);
+
+// ============================================================
+// UTILISATEUR CONNECTÉ
+// ============================================================
+
+// GET /api/auth/me
+router.get(
+  "/me",
+  authenticateToken,
+  asyncHandler(authController.getCurrentUser)
+);
+
+// ============================================================
+// CHANGEMENT DE MOT DE PASSE
+// ============================================================
+
+// PUT /api/auth/mot-de-passe
+router.put(
+  "/mot-de-passe",
+  authenticateToken,
+  asyncHandler(authController.changePassword)
+);
+
+// Route alternative
+// PUT /api/auth/change-password
+router.put(
+  "/change-password",
+  authenticateToken,
+  asyncHandler(authController.changePassword)
+);
+
+// ============================================================
+// EXPORTATION
+// ============================================================
 
 module.exports = router;

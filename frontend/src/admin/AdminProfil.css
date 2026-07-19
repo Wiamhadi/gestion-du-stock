@@ -1,81 +1,1423 @@
-.da-layout{
-    display:flex;
-    min-height:100vh;
-    background:#f4f7fb;
-    font-family:"Segoe UI",sans-serif;
+/* ============================================================
+   Fichier : ProfilAdmin.css
+   Rôle : style du profil administrateur
+   ============================================================ */
+
+/* ============================================================
+   VARIABLES
+   ============================================================ */
+
+   :root {
+    --prad-primary: #292197;
+    --prad-primary-dark: #1f1978;
+    --prad-primary-light: #efeffb;
+  
+    --prad-background: #f5f6fa;
+    --prad-white: #ffffff;
+  
+    --prad-text: #171821;
+    --prad-text-light: #6f7280;
+  
+    --prad-border: #e3e5ec;
+  
+    --prad-success: #168447;
+    --prad-success-light: #edf9f2;
+  
+    --prad-danger: #cf3030;
+    --prad-danger-light: #fff0f0;
+  
+    --prad-shadow:
+      0 7px 24px rgba(25, 27, 53, 0.07);
   }
   
-  .da-main{
-    flex:1;
-    padding:30px;
+  /* ============================================================
+     RÉINITIALISATION
+     ============================================================ */
+  
+  .prad-layout,
+  .prad-layout * {
+    box-sizing: border-box;
   }
   
-  .da-content{
-    width:100%;
+  /* ============================================================
+     CHARGEMENT
+     ============================================================ */
+  
+  .prad-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    width: 100%;
+    min-height: 100vh;
+  
+    background: var(--prad-background);
+    color: var(--prad-text-light);
+  
+    font-family: Arial, Helvetica, sans-serif;
   }
   
-  .da-page-title{
-    font-size:28px;
-    font-weight:700;
-    color:#0f172a;
-    margin-bottom:25px;
+  .prad-loader {
+    width: 42px;
+    height: 42px;
+  
+    margin-bottom: 16px;
+  
+    border: 4px solid #dddded;
+    border-top-color: var(--prad-primary);
+    border-radius: 50%;
+  
+    animation: prad-spin 0.8s linear infinite;
   }
   
-  .profil-card{
-    background:#fff;
-    border-radius:20px;
-    padding:40px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.08);
-    max-width:800px;
+  @keyframes prad-spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
   
-  .profil-avatar{
-    width:120px;
-    height:120px;
-    border-radius:50%;
-    background:#1e40af;
-    color:#fff;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:50px;
-    margin:0 auto 30px;
+  /* ============================================================
+     STRUCTURE PRINCIPALE
+     ============================================================ */
+  
+  .prad-layout {
+    width: 100%;
+    min-height: 100vh;
+  
+    margin: 0;
+    padding: 0;
+  
+    background: var(--prad-background);
+    color: var(--prad-text);
+  
+    font-family: Arial, Helvetica, sans-serif;
   }
   
-  .profil-form{
-    display:flex;
-    flex-direction:column;
-    gap:15px;
+  /* ============================================================
+     SIDEBAR
+     ============================================================ */
+  
+  .prad-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+  
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  
+    width: 250px;
+    height: 100vh;
+  
+    padding: 28px 18px 24px;
+  
+    overflow-y: auto;
+  
+    background: linear-gradient(
+      180deg,
+      #241c91 0%,
+      #1d176f 100%
+    );
+  
+    color: #ffffff;
   }
   
-  .profil-form input{
-    padding:14px;
-    border:1px solid #dbe3ef;
-    border-radius:12px;
-    font-size:15px;
-    outline:none;
-    transition:.3s;
+  .prad-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  
+    padding: 0 8px 28px;
+  
+    border-bottom:
+      1px solid rgba(255, 255, 255, 0.14);
   }
   
-  .profil-form input:focus{
-    border-color:#1e40af;
-    box-shadow:0 0 0 3px rgba(30,64,175,.15);
+  .prad-sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+  
+    border-radius: 13px;
+  
+    background: #ffffff;
+    color: var(--prad-primary);
+  
+    font-size: 23px;
+    font-weight: 900;
+  
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.16);
   }
   
-  .profil-form button{
-    margin-top:10px;
-    background:#1e40af;
-    color:white;
-    border:none;
-    border-radius:12px;
-    padding:14px;
-    font-size:15px;
-    font-weight:600;
-    cursor:pointer;
-    transition:.3s;
+  .prad-sidebar-brand > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  
+    min-width: 0;
   }
   
-  .profil-form button:hover{
-    background:#16358d;
+  .prad-sidebar-brand strong {
+    color: #ffffff;
+  
+    font-size: 19px;
+    font-weight: 800;
+  }
+  
+  .prad-sidebar-brand span {
+    color: rgba(255, 255, 255, 0.68);
+  
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    white-space: nowrap;
+  }
+  
+  /* ============================================================
+     MENU
+     ============================================================ */
+  
+  .prad-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  
+    margin-top: 28px;
+  }
+  
+  .prad-menu button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  
+    width: 100%;
+    min-height: 47px;
+  
+    padding: 11px 14px;
+  
+    border: 0;
+    border-radius: 10px;
+  
+    background: transparent;
+    color: rgba(255, 255, 255, 0.77);
+  
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+  
+  .prad-menu button span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 23px;
+    flex-shrink: 0;
+  
+    color: inherit;
+  
+    font-size: 20px;
+  }
+  
+  .prad-menu button:hover {
+    transform: translateX(3px);
+  
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+  
+  .prad-menu .prad-menu-active {
+    background: #ffffff;
+    color: var(--prad-primary);
+  
+    box-shadow:
+      0 8px 20px rgba(9, 7, 52, 0.2);
+  }
+  
+  .prad-menu .prad-menu-active:hover {
+    transform: none;
+  
+    background: #ffffff;
+    color: var(--prad-primary);
+  }
+  
+  /* ============================================================
+     DÉCONNEXION SIDEBAR
+     ============================================================ */
+  
+  .prad-logout {
+    width: 100%;
+    min-height: 44px;
+  
+    margin-top: 30px;
+    padding: 11px 15px;
+  
+    border:
+      1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+  
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+  
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease,
+      border-color 160ms ease;
+  }
+  
+  .prad-logout:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+  
+    background: rgba(255, 255, 255, 0.14);
+  }
+  
+  /* ============================================================
+     CONTENU PRINCIPAL
+     ============================================================ */
+  
+  .prad-main {
+    width: calc(100% - 250px);
+    min-width: 0;
+    min-height: 100vh;
+  
+    margin-left: 250px;
+    padding: 32px 38px 55px;
+  
+    overflow-x: hidden;
+  
+    background: var(--prad-background);
+  }
+  
+  /* ============================================================
+     EN-TÊTE
+     ============================================================ */
+  
+  .prad-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  
+    margin-bottom: 26px;
+  }
+  
+  .prad-header-label {
+    margin: 0 0 7px;
+  
+    color: var(--prad-primary);
+  
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+  }
+  
+  .prad-header h1 {
+    margin: 0;
+  
+    color: var(--prad-text);
+  
+    font-size: clamp(27px, 3vw, 37px);
+    font-weight: 850;
+    line-height: 1.15;
+  }
+  
+  .prad-header-description {
+    max-width: 670px;
+  
+    margin: 9px 0 0;
+  
+    color: var(--prad-text-light);
+  
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  .prad-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  
+    flex-shrink: 0;
+  }
+  
+  /* ============================================================
+     UTILISATEUR DANS L'EN-TÊTE
+     ============================================================ */
+  
+  .prad-header-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  
+    min-width: 195px;
+  
+    padding: 10px 14px;
+  
+    border: 1px solid var(--prad-border);
+    border-radius: 13px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--prad-shadow);
+  }
+  
+  .prad-header-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+  
+    border-radius: 50%;
+  
+    background: var(--prad-primary-light);
+    color: var(--prad-primary);
+  
+    font-size: 19px;
+    font-weight: 900;
+  }
+  
+  .prad-header-user > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  
+    min-width: 0;
+  }
+  
+  .prad-header-user strong {
+    overflow: hidden;
+  
+    color: var(--prad-text);
+  
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .prad-header-user span {
+    color: var(--prad-text-light);
+  
+    font-size: 11px;
+  }
+  
+  /* ============================================================
+     BOUTON ACTUALISER
+     ============================================================ */
+  
+  .prad-refresh-button {
+    min-height: 46px;
+  
+    padding: 11px 17px;
+  
+    border: 0;
+    border-radius: 10px;
+  
+    background: var(--prad-primary);
+    color: #ffffff;
+  
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 8px 20px rgba(41, 33, 151, 0.2);
+  
+    transition:
+      background 160ms ease,
+      transform 160ms ease;
+  }
+  
+  .prad-refresh-button:hover {
+    transform: translateY(-2px);
+  
+    background: var(--prad-primary-dark);
+  }
+  
+  /* ============================================================
+     MESSAGES
+     ============================================================ */
+  
+  .prad-message {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  
+    margin-bottom: 21px;
+    padding: 14px 17px;
+  
+    border-radius: 10px;
+  
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  
+  .prad-message-error {
+    border: 1px solid #efb6b6;
+  
+    background: var(--prad-danger-light);
+    color: #9f2222;
+  }
+  
+  .prad-message-success {
+    border: 1px solid #b4dfc5;
+  
+    background: var(--prad-success-light);
+    color: #176f3b;
+  }
+  
+  .prad-message button {
+    flex-shrink: 0;
+  
+    border: 0;
+  
+    background: transparent;
+    color: inherit;
+  
+    font-size: 21px;
+  
+    cursor: pointer;
+  }
+  
+  /* ============================================================
+     CARTE DU PROFIL
+     ============================================================ */
+  
+  .prad-profile-card {
+    position: relative;
+  
+    margin-bottom: 24px;
+  
+    overflow: hidden;
+  
+    border: 1px solid var(--prad-border);
+    border-radius: 17px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--prad-shadow);
+  }
+  
+  .prad-profile-banner {
+    width: 100%;
+    height: 115px;
+  
+    background:
+      radial-gradient(
+        circle at 15% 20%,
+        rgba(255, 255, 255, 0.2),
+        transparent 28%
+      ),
+      radial-gradient(
+        circle at 88% 25%,
+        rgba(255, 255, 255, 0.13),
+        transparent 23%
+      ),
+      linear-gradient(
+        120deg,
+        #292197 0%,
+        #4038bd 58%,
+        #5e56d5 100%
+      );
+  }
+  
+  .prad-profile-content {
+    position: relative;
+  
+    padding: 0 28px 27px;
+  }
+  
+  .prad-main-avatar {
+    position: relative;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 92px;
+    height: 92px;
+  
+    margin-top: -46px;
+  
+    border: 6px solid #ffffff;
+    border-radius: 50%;
+  
+    background: var(--prad-primary-light);
+    color: var(--prad-primary);
+  
+    font-size: 37px;
+    font-weight: 900;
+  
+    box-shadow:
+      0 8px 24px rgba(27, 23, 82, 0.16);
+  }
+  
+  .prad-profile-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+  
+    margin-top: 17px;
+    padding-bottom: 22px;
+  
+    border-bottom:
+      1px solid var(--prad-border);
+  }
+  
+  .prad-profile-heading h2 {
+    margin: 0;
+  
+    color: var(--prad-text);
+  
+    font-size: 24px;
+    font-weight: 850;
+  }
+  
+  .prad-profile-heading p {
+    margin: 7px 0 0;
+  
+    color: var(--prad-text-light);
+  
+    font-size: 13px;
+  }
+  
+  .prad-account-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    padding: 8px 13px;
+  
+    border-radius: 20px;
+  
+    background: var(--prad-success-light);
+    color: var(--prad-success);
+  
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  
+  .prad-account-status::before {
+    content: "";
+  
+    width: 7px;
+    height: 7px;
+  
+    margin-right: 7px;
+  
+    border-radius: 50%;
+  
+    background: var(--prad-success);
+  }
+  
+  /* ============================================================
+     INFORMATIONS DU PROFIL
+     ============================================================ */
+  
+  .prad-profile-information {
+    display: grid;
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  
+    margin-top: 22px;
+  }
+  
+  .prad-profile-information article {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  
+    min-height: 94px;
+  
+    padding: 16px;
+  
+    border: 1px solid var(--prad-border);
+    border-radius: 11px;
+  
+    background: #fafafd;
+  }
+  
+  .prad-profile-information span {
+    color: var(--prad-text-light);
+  
+    font-size: 10px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+  }
+  
+  .prad-profile-information strong {
+    overflow-wrap: anywhere;
+  
+    color: var(--prad-text);
+  
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+  
+  /* ============================================================
+     INFORMATION D'ACCÈS
+     ============================================================ */
+  
+  .prad-access-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  
+    margin-top: 20px;
+    padding: 17px;
+  
+    border-left:
+      4px solid var(--prad-primary);
+    border-radius: 10px;
+  
+    background: #f8f7ff;
+  }
+  
+  .prad-access-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  
+    border-radius: 10px;
+  
+    background: var(--prad-primary);
+    color: #ffffff;
+  
+    font-size: 17px;
+    font-weight: 900;
+  }
+  
+  .prad-access-information strong {
+    color: var(--prad-text);
+  
+    font-size: 13px;
+    font-weight: 800;
+  }
+  
+  .prad-access-information p {
+    max-width: 760px;
+  
+    margin: 6px 0 0;
+  
+    color: var(--prad-text-light);
+  
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  
+  /* ============================================================
+     GRILLE SÉCURITÉ
+     ============================================================ */
+  
+  .prad-security-grid {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1.45fr)
+      minmax(300px, 0.75fr);
+    gap: 22px;
+  
+    align-items: start;
+  }
+  
+  /* ============================================================
+     PANNEAUX
+     ============================================================ */
+  
+  .prad-panel {
+    min-width: 0;
+  
+    padding: 24px;
+  
+    border: 1px solid var(--prad-border);
+    border-radius: 15px;
+  
+    background: #ffffff;
+  
+    box-shadow: var(--prad-shadow);
+  }
+  
+  .prad-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  
+    margin-bottom: 22px;
+    padding-bottom: 20px;
+  
+    border-bottom:
+      1px solid var(--prad-border);
+  }
+  
+  .prad-panel-label {
+    margin: 0 0 6px;
+  
+    color: var(--prad-primary);
+  
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+  
+  .prad-panel-header h2 {
+    margin: 0;
+  
+    color: var(--prad-text);
+  
+    font-size: 19px;
+    font-weight: 850;
+  }
+  
+  .prad-panel-header p:not(.prad-panel-label) {
+    max-width: 520px;
+  
+    margin: 7px 0 0;
+  
+    color: var(--prad-text-light);
+  
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  
+  .prad-security-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  
+    border-radius: 12px;
+  
+    background: var(--prad-primary-light);
+    color: var(--prad-primary);
+  
+    font-size: 20px;
+    font-weight: 900;
+  }
+  
+  /* ============================================================
+     FORMULAIRE MOT DE PASSE
+     ============================================================ */
+  
+  .prad-password-form {
+    width: 100%;
+  }
+  
+  .prad-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  
+    margin-bottom: 17px;
+  }
+  
+  .prad-form-field label {
+    color: #31323a;
+  
+    font-size: 12px;
+    font-weight: 750;
+  }
+  
+  .prad-password-input {
+    position: relative;
+  
+    display: flex;
+    align-items: center;
+  
+    width: 100%;
+  }
+  
+  .prad-password-input input {
+    width: 100%;
+    min-height: 47px;
+  
+    padding: 10px 91px 10px 13px;
+  
+    border: 1px solid #d9dbe2;
+    border-radius: 9px;
+  
+    outline: none;
+  
+    background: #ffffff;
+    color: #24252d;
+  
+    font-family: inherit;
+    font-size: 13px;
+  
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  
+  .prad-password-input input:focus {
+    border-color: var(--prad-primary);
+  
+    box-shadow:
+      0 0 0 3px rgba(41, 33, 151, 0.11);
+  }
+  
+  .prad-password-input button {
+    position: absolute;
+    right: 7px;
+  
+    min-width: 72px;
+    min-height: 33px;
+  
+    padding: 7px 9px;
+  
+    border: 0;
+    border-radius: 7px;
+  
+    background: var(--prad-primary-light);
+    color: var(--prad-primary);
+  
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease;
+  }
+  
+  .prad-password-input button:hover {
+    background: #dfdef7;
+  }
+  
+  /* ============================================================
+     RÈGLES DU MOT DE PASSE
+     ============================================================ */
+  
+  .prad-password-rules {
+    margin: 4px 0 20px;
+    padding: 15px 16px;
+  
+    border: 1px solid #dfdeef;
+    border-radius: 10px;
+  
+    background: #f8f7ff;
+  }
+  
+  .prad-password-rules strong {
+    display: block;
+  
+    margin-bottom: 10px;
+  
+    color: var(--prad-text);
+  
+    font-size: 11px;
+    font-weight: 800;
+  }
+  
+  .prad-password-rules > div {
+    display: grid;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  
+  .prad-password-rules span {
+    position: relative;
+  
+    padding-left: 17px;
+  
+    color: var(--prad-text-light);
+  
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  
+  .prad-password-rules span::before {
+    content: "✓";
+  
+    position: absolute;
+    top: 0;
+    left: 0;
+  
+    color: var(--prad-success);
+  
+    font-weight: 900;
+  }
+  
+  /* ============================================================
+     BOUTON MODIFIER
+     ============================================================ */
+  
+  .prad-save-button {
+    width: 100%;
+    min-height: 46px;
+  
+    padding: 11px 17px;
+  
+    border: 0;
+    border-radius: 9px;
+  
+    background: var(--prad-primary);
+    color: #ffffff;
+  
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  
+    box-shadow:
+      0 8px 20px rgba(41, 33, 151, 0.2);
+  
+    transition:
+      background 160ms ease,
+      transform 160ms ease;
+  }
+  
+  .prad-save-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+  
+    background: var(--prad-primary-dark);
+  }
+  
+  .prad-save-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  
+  /* ============================================================
+     PANNEAU DE SESSION
+     ============================================================ */
+  
+  .prad-session-panel {
+    position: sticky;
+    top: 25px;
+  }
+  
+  .prad-session-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  
+  .prad-session-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  
+    padding: 16px;
+  
+    border: 1px solid #b9e1c8;
+    border-radius: 10px;
+  
+    background: var(--prad-success-light);
+  }
+  
+  .prad-session-dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  
+    margin-top: 4px;
+  
+    border-radius: 50%;
+  
+    background: var(--prad-success);
+  
+    box-shadow:
+      0 0 0 4px rgba(22, 132, 71, 0.12);
+  }
+  
+  .prad-session-status strong {
+    color: var(--prad-success);
+  
+    font-size: 12px;
+    font-weight: 850;
+  }
+  
+  .prad-session-status p {
+    margin: 6px 0 0;
+  
+    color: #4b6e59;
+  
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  
+  .prad-session-note {
+    padding: 16px;
+  
+    border-left:
+      4px solid var(--prad-primary);
+    border-radius: 9px;
+  
+    background: #f8f7ff;
+  }
+  
+  .prad-session-note strong {
+    color: var(--prad-text);
+  
+    font-size: 12px;
+    font-weight: 800;
+  }
+  
+  .prad-session-note p {
+    margin: 7px 0 0;
+  
+    color: var(--prad-text-light);
+  
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  
+  /* ============================================================
+     BOUTON DÉCONNEXION SESSION
+     ============================================================ */
+  
+  .prad-session-logout {
+    width: 100%;
+    min-height: 45px;
+  
+    padding: 10px 16px;
+  
+    border: 1px solid #ebc1c1;
+    border-radius: 9px;
+  
+    background: var(--prad-danger-light);
+    color: var(--prad-danger);
+  
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+  
+  .prad-session-logout:hover {
+    transform: translateY(-1px);
+  
+    border-color: var(--prad-danger);
+  
+    background: #ffe2e2;
+  }
+  
+  /* ============================================================
+     ÉCRANS MOYENS
+     ============================================================ */
+  
+  @media (max-width: 1200px) {
+    .prad-profile-information {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  
+    .prad-security-grid {
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(280px, 0.7fr);
+    }
+  
+    .prad-header {
+      align-items: flex-start;
+    }
+  
+    .prad-header-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .prad-refresh-button {
+      width: 100%;
+    }
+  }
+  
+  /* ============================================================
+     TABLETTE
+     ============================================================ */
+  
+  @media (max-width: 900px) {
+    .prad-sidebar {
+      width: 88px;
+  
+      padding: 22px 12px;
+    }
+  
+    .prad-main {
+      width: calc(100% - 88px);
+  
+      margin-left: 88px;
+      padding: 28px 24px 45px;
+    }
+  
+    .prad-sidebar-brand {
+      justify-content: center;
+  
+      padding: 0 0 25px;
+    }
+  
+    .prad-sidebar-brand > div:last-child {
+      display: none;
+    }
+  
+    .prad-menu button {
+      justify-content: center;
+  
+      padding: 11px;
+  
+      font-size: 0;
+    }
+  
+    .prad-menu button span {
+      width: auto;
+  
+      font-size: 22px;
+    }
+  
+    .prad-logout {
+      padding: 11px 4px;
+  
+      font-size: 0;
+    }
+  
+    .prad-logout::before {
+      content: "↪";
+  
+      font-size: 21px;
+    }
+  
+    .prad-header-user {
+      min-width: auto;
+    }
+  
+    .prad-header-user > div:last-child {
+      display: none;
+    }
+  
+    .prad-security-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .prad-session-panel {
+      position: static;
+    }
+  }
+  
+  /* ============================================================
+     MOBILE
+     ============================================================ */
+  
+  @media (max-width: 700px) {
+    .prad-layout {
+      display: block;
+    }
+  
+    .prad-sidebar {
+      position: relative;
+  
+      width: 100%;
+      height: auto;
+  
+      padding: 15px 17px;
+  
+      overflow: visible;
+    }
+  
+    .prad-sidebar > div {
+      width: 100%;
+    }
+  
+    .prad-sidebar-brand {
+      justify-content: flex-start;
+  
+      padding: 0 0 14px;
+  
+      border-bottom:
+        1px solid rgba(255, 255, 255, 0.13);
+    }
+  
+    .prad-sidebar-brand > div:last-child {
+      display: flex;
+    }
+  
+    .prad-menu {
+      flex-direction: row;
+      gap: 7px;
+  
+      width: 100%;
+      margin-top: 14px;
+      padding-bottom: 4px;
+  
+      overflow-x: auto;
+    }
+  
+    .prad-menu button {
+      justify-content: center;
+  
+      width: auto;
+      min-width: 48px;
+      min-height: 44px;
+      flex-shrink: 0;
+  
+      padding: 10px 13px;
+  
+      font-size: 0;
+    }
+  
+    .prad-menu button span {
+      width: auto;
+  
+      font-size: 20px;
+    }
+  
+    .prad-logout {
+      position: absolute;
+      top: 17px;
+      right: 17px;
+  
+      width: auto;
+      min-height: 39px;
+  
+      margin: 0;
+      padding: 8px 12px;
+  
+      font-size: 12px;
+    }
+  
+    .prad-logout::before {
+      content: none;
+    }
+  
+    .prad-main {
+      width: 100%;
+  
+      margin-left: 0;
+      padding: 24px 17px 40px;
+    }
+  
+    .prad-header {
+      flex-direction: column;
+    }
+  
+    .prad-header-actions {
+      width: 100%;
+    }
+  
+    .prad-header-user {
+      width: 100%;
+    }
+  
+    .prad-header-user > div:last-child {
+      display: flex;
+    }
+  
+    .prad-profile-content {
+      padding: 0 18px 22px;
+    }
+  
+    .prad-profile-heading {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .prad-profile-information {
+      grid-template-columns: 1fr;
+    }
+  
+    .prad-security-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .prad-panel {
+      padding: 19px;
+    }
+  
+    .prad-password-rules > div {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  /* ============================================================
+     PETITS TÉLÉPHONES
+     ============================================================ */
+  
+  @media (max-width: 450px) {
+    .prad-header h1 {
+      font-size: 27px;
+    }
+  
+    .prad-header-user {
+      display: none;
+    }
+  
+    .prad-profile-banner {
+      height: 95px;
+    }
+  
+    .prad-main-avatar {
+      width: 80px;
+      height: 80px;
+  
+      margin-top: -40px;
+  
+      font-size: 31px;
+    }
+  
+    .prad-profile-heading h2 {
+      font-size: 21px;
+    }
+  
+    .prad-panel-header {
+      flex-direction: column;
+    }
+  
+    .prad-password-input input {
+      padding-right: 80px;
+    }
+  
+    .prad-password-input button {
+      min-width: 65px;
+  
+      font-size: 9px;
+    }
   }
   

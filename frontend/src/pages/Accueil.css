@@ -1,0 +1,295 @@
+/* ============================================================
+   Fichier : frontend/src/pages/Accueil.css
+   Rôle : affichage professionnel plein écran
+   ============================================================ */
+
+   .accueil-page {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #111111;
+  }
+  
+  /* Conteneur principal sur toute la page */
+  .accueil-container {
+    display: grid;
+    grid-template-columns: 38% 62%;
+  
+    width: 100%;
+    min-height: 100vh;
+  
+    margin: 0;
+    padding: 0;
+  
+    background: #ffffff;
+    overflow: hidden;
+  }
+  
+  /* ============================================================
+     PARTIE GAUCHE
+     ============================================================ */
+  
+  .accueil-left-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-height: 100vh;
+    padding: 50px;
+  
+    background: #241c92;
+    color: #ffffff;
+    text-align: center;
+  }
+  
+  .accueil-brand-content {
+    width: 100%;
+    max-width: 480px;
+  }
+  
+  .accueil-brand-content h2 {
+    margin: 0;
+  
+    color: #ffffff;
+  
+    font-size: clamp(38px, 4vw, 58px);
+    font-weight: 800;
+    line-height: 1.08;
+  }
+  
+  .accueil-brand-content h2 span {
+    display: block;
+  }
+  
+  .accueil-brand-content p {
+    margin: 45px 0 0;
+  
+    color: rgba(255, 255, 255, 0.82);
+  
+    font-family: "Courier New", Courier, monospace;
+    font-size: 17px;
+    line-height: 1.55;
+    letter-spacing: 0.5px;
+  }
+  
+  /* ============================================================
+     PARTIE DROITE
+     ============================================================ */
+  
+  .accueil-right-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    min-height: 100vh;
+    padding: 60px;
+  
+    background: #ffffff;
+  }
+  
+  .accueil-welcome {
+    text-align: center;
+  }
+  
+  .accueil-chef-logo {
+    display: block;
+  
+    width: 78px;
+    height: 78px;
+  
+    margin: 0 auto 18px;
+  
+    color: #164fc1;
+  }
+  
+  .accueil-welcome h2 {
+    margin: 0;
+  
+    color: #111111;
+  
+    font-size: clamp(32px, 3vw, 45px);
+    font-weight: 800;
+  }
+  
+  .accueil-welcome p {
+    margin: 26px 0 0;
+  
+    color: #444444;
+  
+    font-size: 16px;
+  }
+  
+  /* ============================================================
+     CARTES DE CHOIX
+     ============================================================ */
+  
+  .accueil-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(230px, 290px));
+    justify-content: center;
+    gap: 55px;
+  
+    width: 100%;
+    margin-top: 65px;
+  }
+  
+  .accueil-action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    min-height: 285px;
+    padding: 35px 25px;
+  
+    border: 1px solid #c5c5c5;
+    border-radius: 12px;
+  
+    background: #ffffff;
+    color: #111111;
+  
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+  
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+  
+  .accueil-action-card:hover {
+    transform: translateY(-7px);
+  
+    border-color: #241c92;
+  
+    box-shadow: 0 16px 35px rgba(36, 28, 146, 0.16);
+  }
+  
+  .accueil-action-card:focus-visible {
+    outline: 3px solid rgba(36, 28, 146, 0.3);
+    outline-offset: 4px;
+  }
+  
+  .accueil-action-card strong {
+    margin-top: 23px;
+  
+    color: #111111;
+  
+    font-size: 23px;
+    font-weight: 800;
+  }
+  
+  .accueil-action-card span {
+    margin-top: 20px;
+  
+    color: #4f4f4f;
+  
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  
+  /* ============================================================
+     ICÔNES
+     ============================================================ */
+  
+  .accueil-user-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 72px;
+    height: 72px;
+  
+    border-radius: 50%;
+  
+    color: #ffffff;
+  
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.2);
+  }
+  
+  .accueil-user-icon svg {
+    width: 41px;
+    height: 41px;
+  }
+  
+  .accueil-user-icon-login {
+    background: #0873db;
+  }
+  
+  .accueil-user-icon-register {
+    background: #31b567;
+  }
+  
+  /* ============================================================
+     RESPONSIVE TABLETTE
+     ============================================================ */
+  
+  @media (max-width: 950px) {
+    .accueil-container {
+      grid-template-columns: 1fr;
+    }
+  
+    .accueil-left-panel {
+      min-height: 300px;
+      padding: 55px 25px;
+    }
+  
+    .accueil-brand-content h2 {
+      font-size: 42px;
+    }
+  
+    .accueil-brand-content p {
+      margin-top: 25px;
+    }
+  
+    .accueil-right-panel {
+      min-height: auto;
+      padding: 60px 30px 80px;
+    }
+  }
+  
+  /* ============================================================
+     RESPONSIVE MOBILE
+     ============================================================ */
+  
+  @media (max-width: 650px) {
+    .accueil-left-panel {
+      min-height: 260px;
+    }
+  
+    .accueil-brand-content h2 {
+      font-size: 34px;
+    }
+  
+    .accueil-brand-content p {
+      font-size: 14px;
+    }
+  
+    .accueil-right-panel {
+      padding: 50px 20px 65px;
+    }
+  
+    .accueil-welcome h2 {
+      font-size: 32px;
+    }
+  
+    .accueil-actions {
+      grid-template-columns: 1fr;
+      gap: 25px;
+      margin-top: 45px;
+    }
+  
+    .accueil-action-card {
+      width: 100%;
+      max-width: 340px;
+      min-height: 230px;
+      margin: 0 auto;
+    }
+  }
+  

@@ -1,0 +1,526 @@
+/* ============================================================
+   PAGE D'INSCRIPTION
+   ============================================================ */
+
+   .inscription-page {
+    display: grid;
+    grid-template-columns: 38% 62%;
+  
+    width: 100%;
+    min-height: 100vh;
+  
+    margin: 0;
+    padding: 0;
+  
+    background: #ffffff;
+    color: #171717;
+  
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  /* ============================================================
+     PARTIE GAUCHE
+     ============================================================ */
+  
+  .inscription-left {
+    position: relative;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    min-height: 100vh;
+    padding: 50px;
+  
+    overflow: hidden;
+  
+    background:
+      linear-gradient(
+        145deg,
+        #211983 0%,
+        #292197 55%,
+        #3127a8 100%
+      );
+  
+    color: #ffffff;
+    text-align: center;
+  }
+  
+  .inscription-left::before,
+  .inscription-left::after {
+    position: absolute;
+  
+    width: 320px;
+    height: 320px;
+  
+    border-radius: 50%;
+  
+    background: rgba(255, 255, 255, 0.035);
+  
+    content: "";
+  }
+  
+  .inscription-left::before {
+    top: -130px;
+    left: -130px;
+  }
+  
+  .inscription-left::after {
+    right: -150px;
+    bottom: -150px;
+  }
+  
+  .inscription-brand {
+    position: relative;
+    z-index: 1;
+  
+    width: 100%;
+    max-width: 470px;
+  }
+  
+  .inscription-brand h1 {
+    margin: 0;
+  
+    color: #ffffff;
+  
+    font-size: clamp(40px, 4vw, 60px);
+    font-weight: 800;
+    line-height: 1.08;
+  }
+  
+  .inscription-brand h1 span {
+    display: block;
+  }
+  
+  .inscription-brand p {
+    margin: 42px 0 0;
+  
+    color: rgba(255, 255, 255, 0.82);
+  
+    font-family: "Courier New", Courier, monospace;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  
+  /* ============================================================
+     PARTIE DROITE
+     ============================================================ */
+  
+  .inscription-right {
+    min-width: 0;
+    min-height: 100vh;
+  
+    padding: 45px 60px 65px;
+  
+    background: #ffffff;
+  }
+  
+  .inscription-content {
+    width: 100%;
+    max-width: 620px;
+  
+    margin: 0 auto;
+  }
+  
+  /* ============================================================
+     RETOUR À L'ACCUEIL
+     ============================================================ */
+  
+  .inscription-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  
+    margin: 0 0 35px;
+    padding: 8px 0;
+  
+    border: 0;
+  
+    background: transparent;
+    color: #292197;
+  
+    font-size: 14px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  }
+  
+  .inscription-back span {
+    font-size: 20px;
+    line-height: 1;
+  }
+  
+  .inscription-back:hover {
+    text-decoration: underline;
+  }
+  
+  /* ============================================================
+     EN-TÊTE
+     ============================================================ */
+  
+  .inscription-header {
+    margin-bottom: 36px;
+    text-align: center;
+  }
+  
+  .inscription-chef-icon {
+    display: block;
+  
+    width: 68px;
+    height: 68px;
+  
+    margin: 0 auto 15px;
+  
+    color: #292197;
+  }
+  
+  .inscription-header h2 {
+    margin: 0;
+  
+    color: #141414;
+  
+    font-size: 34px;
+    font-weight: 800;
+  }
+  
+  .inscription-header p {
+    margin: 11px 0 0;
+  
+    color: #686b73;
+  
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  
+  /* ============================================================
+     FORMULAIRE
+     ============================================================ */
+  
+  .inscription-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .inscription-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .inscription-field label {
+    color: #25262a;
+  
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .inscription-input {
+    width: 100%;
+    min-height: 49px;
+  
+    padding: 12px 14px;
+  
+    border: 1px solid #d7d8de;
+    border-radius: 9px;
+  
+    outline: none;
+  
+    background: #ffffff;
+    color: #181818;
+  
+    font-size: 14px;
+  
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      background 160ms ease;
+  }
+  
+  .inscription-input::placeholder {
+    color: #999ca5;
+  }
+  
+  .inscription-input:focus {
+    border-color: #292197;
+  
+    box-shadow:
+      0 0 0 3px rgba(41, 33, 151, 0.12);
+  }
+  
+  .inscription-select {
+    appearance: none;
+  
+    padding-right: 42px;
+  
+    cursor: pointer;
+  
+    background-image:
+      linear-gradient(
+        45deg,
+        transparent 50%,
+        #777a83 50%
+      ),
+      linear-gradient(
+        135deg,
+        #777a83 50%,
+        transparent 50%
+      );
+  
+    background-position:
+      calc(100% - 19px) 21px,
+      calc(100% - 14px) 21px;
+  
+    background-repeat: no-repeat;
+  
+    background-size:
+      5px 5px,
+      5px 5px;
+  }
+  
+  /* ============================================================
+     MOT DE PASSE
+     ============================================================ */
+  
+  .inscription-password {
+    position: relative;
+  }
+  
+  .inscription-password .inscription-input {
+    padding-right: 85px;
+  }
+  
+  .inscription-show-password {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+  
+    transform: translateY(-50%);
+  
+    padding: 5px;
+  
+    border: 0;
+  
+    background: transparent;
+    color: #292197;
+  
+    font-size: 12px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  }
+  
+  .inscription-password-rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+  
+    margin: 2px 0 0;
+    padding: 14px;
+  
+    border-radius: 9px;
+  
+    background: #f5f5fa;
+  
+    list-style: none;
+  }
+  
+  .inscription-password-rules li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  
+    color: #90939a;
+  
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  
+  .inscription-password-rules li span {
+    width: 15px;
+  
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+  }
+  
+  .inscription-password-rules .password-rule-valid {
+    color: #168447;
+  }
+  
+  /* ============================================================
+     AIDE ET ERREURS
+     ============================================================ */
+  
+  .inscription-help {
+    margin: 0;
+  
+    color: #777a82;
+  
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  
+  .inscription-error {
+    margin: 0;
+  
+    color: #c92a2a;
+  
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  
+  .input-invalid {
+    border-color: #d53b3b;
+    background: #fffafa;
+  }
+  
+  .inscription-server-error {
+    padding: 13px 15px;
+  
+    border: 1px solid #efb4b4;
+    border-radius: 9px;
+  
+    background: #fff1f1;
+    color: #a51e1e;
+  
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  
+  /* ============================================================
+     BOUTON PRINCIPAL
+     ============================================================ */
+  
+  .inscription-submit {
+    width: 100%;
+    min-height: 50px;
+  
+    margin-top: 4px;
+    padding: 13px 20px;
+  
+    border: 0;
+    border-radius: 9px;
+  
+    background: #292197;
+    color: #ffffff;
+  
+    font-size: 15px;
+    font-weight: 800;
+  
+    cursor: pointer;
+  
+    transition:
+      background 160ms ease,
+      transform 160ms ease,
+      box-shadow 160ms ease;
+  }
+  
+  .inscription-submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+  
+    background: #211a82;
+  
+    box-shadow:
+      0 10px 23px rgba(41, 33, 151, 0.22);
+  }
+  
+  .inscription-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  
+  /* ============================================================
+     LIEN DE CONNEXION
+     ============================================================ */
+  
+  .inscription-login {
+    margin: 25px 0 0;
+  
+    color: #6d7078;
+  
+    font-size: 13px;
+    text-align: center;
+  }
+  
+  .inscription-login button {
+    padding: 0;
+  
+    border: 0;
+  
+    background: transparent;
+    color: #292197;
+  
+    font: inherit;
+    font-weight: 800;
+  
+    cursor: pointer;
+  }
+  
+  .inscription-login button:hover {
+    text-decoration: underline;
+  }
+  
+  /* ============================================================
+     TABLETTE
+     ============================================================ */
+  
+  @media (max-width: 950px) {
+    .inscription-page {
+      grid-template-columns: 1fr;
+    }
+  
+    .inscription-left {
+      min-height: 280px;
+      padding: 55px 25px;
+    }
+  
+    .inscription-brand h1 {
+      font-size: 42px;
+    }
+  
+    .inscription-brand p {
+      margin-top: 25px;
+    }
+  
+    .inscription-right {
+      min-height: auto;
+      padding: 45px 30px 70px;
+    }
+  }
+  
+  /* ============================================================
+     MOBILE
+     ============================================================ */
+  
+  @media (max-width: 600px) {
+    .inscription-left {
+      min-height: 235px;
+      padding: 38px 20px;
+    }
+  
+    .inscription-brand h1 {
+      font-size: 34px;
+    }
+  
+    .inscription-brand p {
+      font-size: 14px;
+    }
+  
+    .inscription-right {
+      padding: 28px 20px 55px;
+    }
+  
+    .inscription-back {
+      margin-bottom: 26px;
+    }
+  
+    .inscription-header h2 {
+      font-size: 29px;
+    }
+  
+    .inscription-password-rules {
+      grid-template-columns: 1fr;
+    }
+  }
+  
